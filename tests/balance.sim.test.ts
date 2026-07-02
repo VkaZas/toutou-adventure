@@ -55,10 +55,11 @@ function dropPerKill(t: number): { xp: number; gold: number } {
     let w = w0;
     if (id === 'movingBox') w = w0 * 3; // 箱子本体 + 2 只小火鸡按 3 杀近似
     const childXp = id === 'movingBox' ? (def.xp + 2 * ENEMIES.turkeySmall.xp) / 3 : def.xp;
+    const childGold = id === 'movingBox' ? (def.gold + 2 * ENEMIES.turkeySmall.gold) / 3 : def.gold;
     wSum += w;
     xp += w * childXp;
-    // killEnemy：xp>=2 掉 2 金否则 1 金 + goldChance 的 3 金彩蛋
-    gold += w * ((childXp >= 2 ? 2 : 1) + def.goldChance * 3);
+    // killEnemy：EnemyDef.gold 基础掉落 + goldChance 的 3 金彩蛋
+    gold += w * (childGold + def.goldChance * 3);
   }
   const elite = ELITE_CHANCE_START + (ELITE_CHANCE_END - ELITE_CHANCE_START) * Math.min(1, t / RUN_DURATION);
   return { xp: xp / wSum, gold: gold / wSum + elite * 15 };

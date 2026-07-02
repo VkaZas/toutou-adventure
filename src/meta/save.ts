@@ -21,7 +21,8 @@ export interface SaveData {
   /** 已收集猪玩具 id */
   pigs: string[];
   streak: { losses: number; pigDrought: number };
-  daily: { date: string; best: number };
+  /** date：最近一次结算的日期（早安头头首局判定）；best/bestDate：每日挑战当日最佳（跨天作废） */
+  daily: { date: string; best: number; bestDate: string };
   stats: { kills: number; bestTime: number; runs: number; wins: number; nibenTotal: number; nibenCounter: number };
   settings: { volume: number; shake: boolean; lowFx: boolean; firstBootDone: boolean; weatherUnlocked: boolean };
 }
@@ -40,7 +41,7 @@ export function defaultSave(): SaveData {
     gallery: [],
     pigs: [],
     streak: { losses: 0, pigDrought: 0 },
-    daily: { date: '', best: 0 },
+    daily: { date: '', best: 0, bestDate: '' },
     stats: { kills: 0, bestTime: 0, runs: 0, wins: 0, nibenTotal: 0, nibenCounter: 0 },
     settings: { volume: 0.7, shake: true, lowFx: false, firstBootDone: false, weatherUnlocked: false },
   };

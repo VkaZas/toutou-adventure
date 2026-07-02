@@ -373,7 +373,9 @@ export class HomeScene extends Phaser.Scene {
     }
 
     // ── 每日挑战入口（spec §8.7）──
-    const best = save.daily.best > 0 ? fmtTime(save.daily.best) : '--:--';
+    // 最佳成绩按天滚动：只显示今天（当前种子）的成绩，昨日最佳不冒充今日
+    const today = new Date().toISOString().slice(0, 10);
+    const best = save.daily.bestDate === today && save.daily.best > 0 ? fmtTime(save.daily.best) : '--:--';
     const seedTag = dailySeed().slice(6).split('-').join('');
     this.dailyBtnText = `📅 今日下班挑战 ${seedTag} · 最佳 ${best}`;
     const daily = makeButton(this, 190, 118, this.dailyBtnText, () => this.depart(true), {

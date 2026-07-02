@@ -66,13 +66,15 @@ export class LandmarkSystem {
     this.visitedUids.add(uid);
     if (limit !== undefined) this.usedPerType.set(type, (this.usedPerType.get(type) ?? 0) + 1);
 
+    // 类型键以 landmarks.ts 的地标 id 为准（tStation/traderJoes）——
+    // 发布前审查修正：原小写 'tstation'/'tjs' 永远匹配不上，delay/断货事件形同虚设
     switch (type) {
       case 'teashop':
       case 'dunkin':
         return { kind: 'teashop_open' };
-      case 'tstation':
+      case 'tStation':
         return this.rng.chance(T_DELAY_CHANCE) ? { kind: 'event', event: 'red_line_delay' } : { kind: 'reward' };
-      case 'tjs':
+      case 'traderJoes':
         return this.rng.chance(TJ_OUT_OF_STOCK) ? { kind: 'event', event: 'out_of_stock' } : { kind: 'reward' };
       default:
         return { kind: 'reward' };
@@ -91,7 +93,7 @@ export class LandmarkSystem {
    * 返回 null = 无可用目标（原地补偿）。
    */
   pickTeleportTarget(fromX: number, fromY: number, currentUid: string): { x: number; y: number; uid: string } | null {
-    const candidates = this.discovered.filter((d) => d.uid !== currentUid && d.type !== 'tstation');
+    const candidates = this.discovered.filter((d) => d.uid !== currentUid && d.type !== 'tStation');
     if (candidates.length === 0) return null;
     const unvisited = candidates.filter((d) => !this.visitedUids.has(d.uid));
     const pool = unvisited.length > 0 ? unvisited : candidates;

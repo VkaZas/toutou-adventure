@@ -51,7 +51,13 @@ export class ResultScene extends Phaser.Scene {
   create(data: ResultData) {
     // ── meta 落账：每日挑战最佳 / 双重祝福图鉴 / 胜利插画 ──
     const save = saveStore.load();
-    if (data.daily) save.daily.best = Math.max(save.daily.best, data.time);
+    if (data.daily) {
+      // 每日挑战最佳按天滚动：跨天（种子已换）后昨日成绩作废
+      const today = new Date().toISOString().slice(0, 10);
+      if (save.daily.bestDate !== today) save.daily.best = 0;
+      save.daily.best = Math.max(save.daily.best, data.time);
+      save.daily.bestDate = today;
+    }
     recordDuos(save, data.build.filter((b) => DUO_BY_ID.has(b.id)).map((b) => b.id));
     const freshGallery = syncGallery(save);
     saveStore.persist(save);

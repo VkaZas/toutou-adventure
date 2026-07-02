@@ -2,9 +2,8 @@ import Phaser from 'phaser';
 import type { Enemy } from '../entities/Enemy';
 import type { GameScene } from '../scenes/GameScene';
 import {
-  BOSS_BY_ID, BOSS_SOFT_LEASH, BOSS_SPAWN_MULT, BOSS_ESCAPE_LOOT_MULT, type BossDef,
+  BOSS_BY_ID, BOSS_SOFT_LEASH, BOSS_SPAWN_MULT, BOSS_ESCAPE_LOOT_MULT, BOSS_OVERTIME_SEC, type BossDef,
 } from '../data/bosses';
-import { TIMELINE } from '../data/waves';
 import { RELIC_BY_ID } from '../data/relics';
 import { CONTRACTS } from '../data/contracts';
 import type { EnemyDef } from '../data/enemies';
@@ -38,7 +37,8 @@ interface Invite {
 /**
  * Boss 导演（spec §7.2，Task 14）：
  * 钟声 → suppress 刷怪 → 立绘登场演出 2s → Boss 战（刷怪 -50%、地标歇业、软圈 900px）
- * → 拖过下一钟声"提前下班"（掉落减半）→ 胜后绩效评估表 + 遗物必掉 + 契约卡。
+ * → 开战 BOSS_OVERTIME_SEC 未击破"提前下班"（掉落减半；终 Boss 不逃）
+ * → 胜后绩效评估表 + 遗物必掉 + 契约卡。
  */
 export class BossDirector {
   activeBoss: Enemy | null = null;
@@ -114,7 +114,7 @@ export class BossDirector {
     const g = this.game;
     const enemyDef: EnemyDef = {
       id: def.id, nameZh: def.nameZh, hp: def.hp, atk: def.atk, speed: def.speed,
-      xp: 0, radius: def.radius, flags: def.flags, sprite: def.sprite, goldChance: 1,
+      xp: 0, gold: 1, radius: def.radius, flags: def.flags, sprite: def.sprite, goldChance: 1,
     };
     const boss = g.spawnBossEntity(enemyDef, g.player.x, g.player.y - 460);
     if (!boss) return;
@@ -126,9 +126,10 @@ export class BossDirector {
     for (const m of def.moves) {
       if (m.params.interval) this.nextMoveAt.set(m.key, g.gameTime + m.params.interval * 0.6);
     }
-    // 拖过下一钟声 → 提前下班（避免双 Boss 同屏）
-    const next = TIMELINE.find((e) => e.t > def.bellTime);
-    this.escapeAt = next ? next.t : Infinity;
+    // 提前下班（发布前审查修正）：原“拖过下一钟声”会让弱构筑顶着 150-180s 全城歇业，
+    // 钟声接力时地标近乎永久打烊 → 改为开战 90s 未击破即跑路（BOSS_OVERTIME_SEC，掉落减半不变）。
+    // 终 Boss 无下一钟声（跑了局就无法结束），保持不逃。
+    this.escapeAt = def.id === 'bigBoss' ? Infinity : g.gameTime + BOSS_OVERTIME_SEC;
     this.blockedAccum = 0;
     this.dashesLeft = 0;
     this.surroundAngle = 0;

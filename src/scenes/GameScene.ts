@@ -432,6 +432,10 @@ export class GameScene extends Phaser.Scene {
     this.hurtVignette = null;
     this.nextGobbleAt = 6;
     this.pauseReasons.clear();
+    // 跨局残留三兄弟（发布前审查）：场景实例在 scene.start 重开时复用，类字段初始化只在构造时执行
+    this.nibenTotalRun = 0; // 不清会把上一局的“你笨”次数累进 save.stats.nibenTotal / 结算页
+    this.lastHurtAt = -Infinity; // 不清则泥地滚滚护符在新局开头长期误判“1 秒内再次受击”
+    this.petCheckAt = 0; // 不清则新局宠物炸毛检测要等 gameTime 追上上一局的时间戳
   }
 
   // ─────────────────────────── chunk 内容表 ───────────────────────────
@@ -762,7 +766,8 @@ export class GameScene extends Phaser.Scene {
       this.currentDistrict = d;
       const def = DISTRICT_BY_ID.get(d)!;
       this.director.setEnemyWeightMult(def.enemyWeightMult);
-      // 地面交叉淡出
+      // 地面交叉淡出（先杀旧 tween：街区边界来回横跳时避免两条 alpha tween 打架）
+      this.tweens.killTweensOf(this.bgB);
       this.bgB.setTexture(this.bgA.texture.key).setAlpha(1);
       this.bgA.setTexture(def.ground);
       this.tweens.add({ targets: this.bgB, alpha: 0, duration: 700 });
@@ -1931,9 +1936,9 @@ export class GameScene extends Phaser.Scene {
     }
 
     if (!silent) {
-      // 金币掉落 = 经验 + 钱包（spec §2）
+      // 金币掉落 = 经验 + 钱包（spec §2）；基础掉落走 EnemyDef.gold 数据字段
       const bonus = this.rng.chance(enemy.def.goldChance) ? 3 : 0;
-      let goldVal = (enemy.def.xp >= 2 ? 2 : 1) + bonus;
+      let goldVal = enemy.def.gold + bonus;
       let xpVal = enemy.def.xp;
       if (enemy.isElite) goldVal += 15; // 词缀精英保底金币
       // 海鸥/磁力：吐出赃款

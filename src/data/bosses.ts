@@ -1,7 +1,8 @@
 import type { EnemyFlags } from '../systems/StatusManager';
 
 // 四位同事 Boss（spec §7.2）。钟声接力：3:00 Joanna → 6:00 小Dave → 9:00 古赛皮 → 12:00 印度老板。
-// Boss 战期间：常规刷怪 -50%、地标歇业、软圈 900px；拖过下一钟声 → “提前下班跑路”（掉落减半）。
+// Boss 战期间：常规刷怪 -50%、地标歇业、软圈 900px；开战拖过 BOSS_OVERTIME_SEC
+// 未击破 → “提前下班跑路”（掉落减半）。终 Boss 无下一钟声，不适用逃逸（否则局无法结束）。
 // moves 为数据化招式（BossDirector 按 key 实现），evalLines 为战后恶搞绩效评估表（3 行蠢萌统计模板）。
 
 export interface BossMove {
@@ -117,3 +118,10 @@ export const BOSS_SOFT_LEASH = 900;
 export const BOSS_SPAWN_MULT = 0.5;
 /** 拖过下一钟声 Boss “提前下班跑路”的掉落倍率 */
 export const BOSS_ESCAPE_LOOT_MULT = 0.5;
+/**
+ * Boss 加班上限（发布前审查修正）：开战超过此秒数未击破 → 提前下班（掉落减半）。
+ * 原规则“拖过下一钟声才跑路”意味着弱构筑要顶着 150-180s 的地标全城歇业，
+ * 且钟声接力时几乎无缝衔接下一场——地标近乎永久歇业。终 Boss 不适用（无下一钟声，
+ * 跑了这局就没有胜负结算路径）。
+ */
+export const BOSS_OVERTIME_SEC = 90;

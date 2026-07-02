@@ -354,9 +354,19 @@ export class WeaponSystem {
     return out;
   }
 
-  /** 伤害：升阶后取升阶卡数值（继承调优），再乘 dmgMult */
+  /**
+   * 伤害：升阶后取升阶卡数值，并继承基卡稀有度倍率（取两者较高档）。
+   * 升阶卡自身 rarityScale 全为 FLAT——若不用基卡的 rarityScale 折算，
+   * 史诗/稀有基卡进化后伤害反而低于 L3 基卡（Task 18 平衡审查遗留 bug）。
+   */
   private damageOf(w: WeaponState, p: WeaponParams): number {
-    const base = magnitude(w.upgrade ?? w.instance);
+    let base: number;
+    if (w.upgrade) {
+      const rarity = Math.max(w.upgrade.rarity, w.instance.rarity) as 0 | 1 | 2;
+      base = w.upgrade.def.levelValues[w.upgrade.level - 1] * w.instance.def.rarityScale[rarity];
+    } else {
+      base = magnitude(w.instance);
+    }
     return base * (p.dmgMult ?? 1);
   }
 }

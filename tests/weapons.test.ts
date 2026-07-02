@@ -176,6 +176,19 @@ describe('WeaponSystem — 链击与升阶合并', () => {
     expect(o.damage).toBeCloseTo(26.4);
   });
 
+  it('升阶伤害继承基卡稀有度倍率（史诗基卡进化不降伤）', () => {
+    const ws = new WeaponSystem();
+    ws.add(inst('volcanoPlot', 3, 2)); // L3 史诗基卡：38 × 2.2 = 83.6
+    ws.add(inst('volcanoTwoTail', 1, 2)); // 升阶卡（BlessingPool 出卡时继承稀有度）
+    const o = ws.update(mkCtx([], { now: 0 })).find(
+      (x): x is Extract<FireOrder, { kind: 'volcano' }> => x.kind === 'volcano',
+    )!;
+    // 升阶卡 rarityScale 为 FLAT，须用基卡 rarityScale 折算：38 × 2.2，而非裸 38
+    expect(o.damage).toBeCloseTo(83.6);
+    const baseDef = BLESSING_BY_ID.get('volcanoPlot')!;
+    expect(o.damage).toBeGreaterThanOrEqual(baseDef.levelValues[2] * baseDef.rarityScale[2]);
+  });
+
   it('生化地雷升阶：臭臭叠层 ×2；连环猫雷 split=3', () => {
     const ws = new WeaponSystem();
     ws.add(inst('pooMine'));
