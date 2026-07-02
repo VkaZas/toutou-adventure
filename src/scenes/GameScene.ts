@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { Rng, initRunRng } from '../core/rng';
+import { Rng, initRunRng, getRunSeed } from '../core/rng';
 import { SpatialHash } from '../core/SpatialHash';
 import { DAMAGE_COLORS } from '../core/textures';
 import { FloatingOrigin } from '../core/FloatingOrigin';
@@ -49,6 +49,7 @@ import { LandmarkController } from './game/LandmarkController';
 import { RELICS, type RelicDef } from '../data/relics';
 import { BossDirector } from '../systems/BossDirector';
 import { CONTRACT_BY_ID } from '../data/contracts';
+import { SOURCE_PORTRAIT, cupTexture } from './ui/kit';
 
 interface Projectile {
   sprite: Phaser.GameObjects.Image;
@@ -237,6 +238,10 @@ export class GameScene extends Phaser.Scene {
 
   // HUD
   private hud!: Phaser.GameObjects.Graphics;
+  private weatherIcon!: Phaser.GameObjects.Image;
+  private cupIcon!: Phaser.GameObjects.Image;
+  private cupLabel!: Phaser.GameObjects.Text;
+  private sourceChips: { frame: Phaser.GameObjects.Rectangle; img: Phaser.GameObjects.Image }[] = [];
   private timeText!: Phaser.GameObjects.Text;
   private goldText!: Phaser.GameObjects.Text;
   private killText!: Phaser.GameObjects.Text;
@@ -254,8 +259,11 @@ export class GameScene extends Phaser.Scene {
     super('Game');
   }
 
-  create(data: { seed?: string }) {
+  create(data: { seed?: string; daily?: boolean; homeBuffs?: ExtraMods }) {
     this.resetState();
+    // Task 15/16 接口对接：每日挑战标记 + 家场景摸猫 buff（结算/开局面板消费）
+    this.dailyRun = !!data.daily;
+    this.homeBuffMods = { ...(data.homeBuffs ?? {}) };
     this.rng = initRunRng(data.seed);
     const save = saveStore.load();
 
@@ -303,6 +311,9 @@ export class GameScene extends Phaser.Scene {
       this.bentoTea = true;
       this.time.delayedCall(600, () => this.toast('“头头辛苦了” —— 爱心便当已送达（重掷 +1）'));
     }
+    if (Object.keys(this.homeBuffMods).length > 0) {
+      this.time.delayedCall(1100, () => this.toast('来自家里的猫猫祝福，本局生效 ✨'));
+    }
     if (this.charmId === 'pajamaPig') this.iframeUntil = 3; // 开局 3 秒无敌
     this.petHealMult = (furn.mods.petHealMult ?? 1) * (1 + (bondPassives.petHealPct ?? 0));
     this.petAssistLevel = furn.mods.petAssistLevel ?? 0;
@@ -344,6 +355,10 @@ export class GameScene extends Phaser.Scene {
   }
 
   private reviveHpPct = 0.5;
+  /** 每日挑战局（HomeScene 传入，结算页写 daily.best） */
+  private dailyRun = false;
+  /** 家场景摸猫 buff（下局生效，collectExtras 注入） */
+  private homeBuffMods: ExtraMods = {};
   private firstRollScience = false;
   private startTakeoutTea = false;
   private bentoTea = false;
@@ -2444,7 +2459,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private collectExtras(): ExtraMods[] {
-    const extras: ExtraMods[] = [this.weatherExtras];
+    const extras: ExtraMods[] = [this.weatherExtras, this.homeBuffMods];
     if (this.nibenStacks > 0) extras.push({ allStatsPct: this.nibenStacks * this.nibenValue });
     if (this.contractMods.allStatsPct > 0) extras.push({ allStatsPct: this.contractMods.allStatsPct });
     if (this.charmId === 'goldTooth') extras.push({ goldPct: CHARM_BY_ID.get('goldTooth')!.passive.value ?? 0.08 });
@@ -2689,9 +2704,23 @@ export class GameScene extends Phaser.Scene {
     this.trayText = this.add.text(18, 700, '', { ...mono, fontSize: '13px', color: '#a8b8d8' }).setOrigin(0, 1).setScrollFactor(0).setDepth(1001);
     this.comboText = this.add.text(640, 60, '', { ...mono, fontSize: '18px', color: '#80d8ff' }).setOrigin(0.5).setScrollFactor(0).setDepth(1001);
     this.districtText = this.add.text(18, 92, '', { ...mono, fontSize: '14px', color: '#90a4ae' }).setScrollFactor(0).setDepth(1001);
-    this.weatherText = this.add.text(18, 112, '', { ...mono, fontSize: '13px', color: '#7a8a9a' }).setScrollFactor(0).setDepth(1001);
-    this.buffText = this.add.text(18, 134, '', { ...mono, fontSize: '13px', color: '#ce93d8' }).setScrollFactor(0).setDepth(1001);
+    this.weatherIcon = this.add.image(28, 121, 'wx_overcast').setDisplaySize(24, 24).setScrollFactor(0).setDepth(1001).setVisible(false);
+    this.weatherText = this.add.text(44, 114, '', { ...mono, fontSize: '13px', color: '#7a8a9a' }).setScrollFactor(0).setDepth(1001);
+    this.buffText = this.add.text(18, 138, '', { ...mono, fontSize: '13px', color: '#ce93d8' }).setScrollFactor(0).setDepth(1001);
     this.add.image(1225, 50, 'goldCoin').setScrollFactor(0).setDepth(1001);
+    // 已结缘来源头像托盘（spec §5.1 HUD 常驻）
+    this.sourceChips = [];
+    for (let i = 0; i < 4; i++) {
+      const frame = this.add.rectangle(142 + i * 36, 64, 30, 30, 0x10141c, 0.75)
+        .setStrokeStyle(2, 0x2a3a4a).setScrollFactor(0).setDepth(1001).setVisible(false);
+      const img = this.add.image(142 + i * 36, 64, 'toutou_base').setDisplaySize(26, 26)
+        .setScrollFactor(0).setDepth(1002).setVisible(false);
+      this.sourceChips.push({ frame, img });
+    }
+    // 外带杯位（Q 键，spec §4）
+    this.cupIcon = this.add.image(1002, 664, 'cup_generic_milk').setDisplaySize(40, 40).setScrollFactor(0).setDepth(1002).setVisible(false);
+    this.cupLabel = this.add.text(1002, 692, '[Q]', { ...mono, fontSize: '12px', color: '#80d8ff' })
+      .setOrigin(0.5).setScrollFactor(0).setDepth(1002).setVisible(false);
     this.add.text(1210, 700, '[Space] 冲刺  [Q] 外带  [Esc] 暂停', { ...mono, fontSize: '13px', color: '#58606a' })
       .setOrigin(1, 1).setScrollFactor(0).setDepth(1001);
   }
@@ -2718,8 +2747,50 @@ export class GameScene extends Phaser.Scene {
     this.killText.setText(`击杀 ${this.kills}  Lv.${this.level}`);
     this.comboText.setText(this.combo.isActive(this.gameTime) ? `连击 ×${this.combo.count}` : '');
     this.districtText.setText(DISTRICT_BY_ID.get(this.currentDistrict)?.nameZh ?? '');
-    this.weatherText.setText(this.weather.active.id === 'overcast' ? '' : `☂ ${this.weather.active.nameZh}`);
+    const wx = this.weather.active;
+    this.weatherText.setText(wx.id === 'overcast' ? '' : wx.nameZh);
+    if (wx.id === 'overcast') {
+      this.weatherIcon.setVisible(false);
+    } else {
+      this.weatherIcon.setVisible(true);
+      if (this.weatherIcon.texture.key !== wx.icon && this.textures.exists(wx.icon)) {
+        this.weatherIcon.setTexture(wx.icon).setDisplaySize(24, 24);
+      }
+    }
     this.buffText.setText(this.tea.hudLine());
+    // 外带杯位
+    const takeout = this.tea.takeoutItem;
+    if (takeout) {
+      g.fillStyle(0x000000, 0.6).fillRoundedRect(978, 640, 48, 48, 8);
+      g.lineStyle(2, 0x80d8ff, 0.9).strokeRoundedRect(978, 640, 48, 48, 8);
+      const cupTex = cupTexture(this, takeout.id);
+      if (this.cupIcon.texture.key !== cupTex) this.cupIcon.setTexture(cupTex).setDisplaySize(40, 40);
+      this.cupIcon.setVisible(true);
+      this.cupLabel.setVisible(true);
+    } else {
+      this.cupIcon.setVisible(false);
+      this.cupLabel.setVisible(false);
+    }
+    // 结缘来源头像芯片
+    for (let i = 0; i < this.sourceChips.length; i++) {
+      const chip = this.sourceChips[i];
+      if (i >= this.pool.slots) {
+        chip.frame.setVisible(false);
+        chip.img.setVisible(false);
+        continue;
+      }
+      chip.frame.setVisible(true);
+      const src = this.pool.bondedSources[i];
+      if (src) {
+        chip.frame.setStrokeStyle(2, SOURCE_BY_ID.get(src)?.color ?? 0xe8c86a);
+        const tex = SOURCE_PORTRAIT[src];
+        if (chip.img.texture.key !== tex) chip.img.setTexture(tex).setDisplaySize(26, 26);
+        chip.img.setVisible(true);
+      } else {
+        chip.frame.setStrokeStyle(2, 0x2a3a4a);
+        chip.img.setVisible(false);
+      }
+    }
     // Boss 血条 + 韧性条（BossDirector 提供读数）
     const boss = this.bossDirector.activeBoss;
     if (boss?.active) {
@@ -2843,6 +2914,12 @@ export class GameScene extends Phaser.Scene {
         nearestUnlocks: nearest.map((n) => `${n.def.hintText}（${n.progress}/${n.def.threshold}）`),
         bondGains: bondResult.gains,
         nibenStacks: this.nibenStacks,
+        // ── Task 15 结算页/拍立得追加字段 ──
+        nibenTotal: this.nibenTotalRun,
+        seed: getRunSeed(),
+        daily: this.dailyRun,
+        charmId: this.charmId,
+        build: [...this.pool.owned.entries()].map(([id, level]) => ({ id, level })),
       });
     });
   }
