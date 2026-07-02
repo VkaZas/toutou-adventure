@@ -91,6 +91,8 @@ export interface BlessingDef {
   unlockable?: boolean;
   /** 隐藏技能：解锁前不出现在任何列表/图鉴（防剧透 §8.8，如野猪仙女的真形） */
   hidden?: boolean;
+  /** 猪护符被动（spec §5.9）：绝不进奖池，由佩戴系统（CharmSystem）处理 */
+  charm?: boolean;
   kind: BlessingKind;
   nameZh: string;
   desc: string;
