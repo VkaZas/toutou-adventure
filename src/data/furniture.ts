@@ -17,7 +17,7 @@ export interface FurnitureDef {
 export const FURNITURE: FurnitureDef[] = [
   {
     id: 'tv', nameZh: '电视机', price: 300, icon: 'furn_tv', sprite: 'home_tv',
-    desc: '开局金币 +60——看财经频道学的（首件引导）',
+    desc: '开局金币 +60——看财经频道学的',
     buff: { key: 'startGold', value: 60 },
   },
   {
