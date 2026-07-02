@@ -47,6 +47,8 @@ export class Enemy extends Phaser.GameObjects.Sprite implements StatusHost {
 
   private animTimer = 0;
   private frameIdx = 0;
+  /** 攻击姿态帧剩余时长（Boss 图集 frame 2/3，Task 17）：>0 时冻结走路循环 */
+  private poseTimer = 0;
 
   activate(def: EnemyDef, x: number, y: number, hpMult: number, atkMult: number, affix: AffixDef | null): void {
     this.scene.tweens.killTweensOf(this); // 池复用：清掉上一任身上的 tween（淡出/消散）
@@ -81,6 +83,7 @@ export class Enemy extends Phaser.GameObjects.Sprite implements StatusHost {
     this.setDepth(10);
     this.frameIdx = 0;
     this.animTimer = 0;
+    this.poseTimer = 0;
   }
 
   /** Boss 专用激活（bosses.ts 定义 → 临时 EnemyDef 由 BossDirector 构造） */
@@ -96,8 +99,19 @@ export class Enemy extends Phaser.GameObjects.Sprite implements StatusHost {
     else this.setTint(this.baseTint);
   }
 
+  /** 出招瞬间切攻击姿态帧（Boss 图集 4 帧：0/1 走路、2/3 出招，spec §11）；帧不够时忽略 */
+  showPose(frame: number, dur = 0.5): void {
+    if (frame >= this.texture.frameTotal - 1) return; // __BASE 占一帧
+    this.poseTimer = dur;
+    this.setFrame(frame);
+  }
+
   /** 简易两帧动画 + 走路节奏 */
   animate(dt: number, moving: boolean): void {
+    if (this.poseTimer > 0) {
+      this.poseTimer -= dt; // 姿态帧定格期间不走循环
+      return;
+    }
     this.animTimer += dt;
     const speed = moving ? 0.22 : 0.4;
     if (this.animTimer >= speed) {

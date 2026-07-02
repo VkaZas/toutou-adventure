@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import type { GameScene } from './GameScene';
 import { TEA_SHOP_BY_ID, TEA_EVENTS, DUNKIN_JOKES, type TeaItem } from '../data/teaMenus';
+import { audio } from '../systems/AudioSystem';
 
 interface TeaShopData {
   game: GameScene;
@@ -107,6 +108,7 @@ export class TeaShopOverlay extends Phaser.Scene {
     if (takeout && tea.takeoutItem) return;
     if (price > 0 && !game.spendGold(price)) return;
     tea.notePurchase(now);
+    audio.cashRegister();
     game.incStat('tea_cups');
     if (takeout) {
       tea.storeTakeout(item);

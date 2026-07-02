@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { saveStore, type SaveData } from '../meta/save';
 import { StatTracker } from '../systems/StatTracker';
 import { FurnitureSystem } from '../systems/FurnitureSystem';
+import { audio } from '../systems/AudioSystem';
 import { FURNITURE, FURNITURE_BY_ID } from '../data/furniture';
 import { CHARMS } from '../data/charms';
 import { SHOP_ITEMS } from '../data/shop';
@@ -542,6 +543,7 @@ export class HomeScene extends Phaser.Scene {
           s.gold -= item.costs[curLv];
           s.shopLevels[item.id] = curLv + 1;
           saveStore.persist(s);
+          audio.cashRegister();
           this.trackerH.inc('gold_spent', item.costs[curLv]);
           this.homeToast(`已下单：${item.nameZh} Lv.${curLv + 1}（明天就到）`);
           this.refreshPage();
@@ -589,6 +591,7 @@ export class HomeScene extends Phaser.Scene {
           const s = saveStore.load();
           if (!this.furnSys.buy(s, f.id)) return;
           saveStore.persist(s);
+          audio.cashRegister();
           this.trackerH.inc('gold_spent', f.price);
           this.homeToast(`${f.nameZh} 已搬进家里！`);
           this.rebuildRoom();

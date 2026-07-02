@@ -238,6 +238,10 @@ export class GameScene extends Phaser.Scene {
 
   // HUD
   private hud!: Phaser.GameObjects.Graphics;
+  /** 受击屏边红晕（Task 17，替代全屏 flash） */
+  private hurtVignette: Phaser.GameObjects.Image | null = null;
+  /** 火鸡环境音下次触发（Boss 战外点缀） */
+  private nextGobbleAt = 6;
   private weatherIcon!: Phaser.GameObjects.Image;
   private cupIcon!: Phaser.GameObjects.Image;
   private cupLabel!: Phaser.GameObjects.Text;
@@ -425,6 +429,8 @@ export class GameScene extends Phaser.Scene {
     this.facingY = 0;
     this.currentDistrict = 'longwood';
     this.lastDebuffImmuneAt = -Infinity;
+    this.hurtVignette = null;
+    this.nextGobbleAt = 6;
     this.pauseReasons.clear();
   }
 
@@ -516,6 +522,18 @@ export class GameScene extends Phaser.Scene {
     return this.overlayPending;
   }
 
+  // ─────────────────────────── juice 开关（Task 17） ───────────────────────────
+
+  /** 全部镜头震动统一走这里：settings.shake 关闭时静默跳过 */
+  shake(duration: number, intensity: number) {
+    if (saveStore.load().settings.shake) this.cameras.main.shake(duration, intensity);
+  }
+
+  /** 低特效开关：粒子/残影类纯装饰演出一并关闭（伤害数字已单独接管） */
+  get lowFx(): boolean {
+    return saveStore.load().settings.lowFx;
+  }
+
   // ─────────────────────────── 主循环 ───────────────────────────
 
   update(_time: number, deltaMs: number) {
@@ -551,6 +569,7 @@ export class GameScene extends Phaser.Scene {
     this.landmarks.update(dt, now);
     this.bossDirector.update(dt, now);
     this.tea.update(now);
+    this.maybeGobble(now);
 
     // 世界事件（Storrowed!）
     for (const ev of this.worldEvents.update(now)) {
@@ -695,10 +714,12 @@ export class GameScene extends Phaser.Scene {
     this.dashDirY = len > 0 ? dy / len : this.facingY;
     this.incStat('dash_count');
     audio.sweep();
-    // 残影
-    const ghost = this.add.image(this.player.x, this.player.y, 'toutou_dash', 0)
-      .setAlpha(0.5).setDepth(this.player.depth - 1).setFlipX(this.player.flipX);
-    this.tweens.add({ targets: ghost, alpha: 0, duration: 260, onComplete: () => ghost.destroy() });
+    // 残影（低特效关闭）
+    if (!this.lowFx) {
+      const ghost = this.add.image(this.player.x, this.player.y, 'toutou_dash', 0)
+        .setAlpha(0.5).setDepth(this.player.depth - 1).setFlipX(this.player.flipX);
+      this.tweens.add({ targets: ghost, alpha: 0, duration: 260, onComplete: () => ghost.destroy() });
+    }
   }
 
   /** 完美闪避（spec §6）：0.5s 微时停 + 周围 120px 施 lectured，只奖不罚 */
@@ -708,10 +729,15 @@ export class GameScene extends Phaser.Scene {
     for (const t of this.hash.query(this.player.x, this.player.y, 120)) {
       this.applyStatusTo(t as Enemy, 'lectured', 1, 1);
     }
+    // 微时停 + 径向双波纹（第二道低特效时省略）
     const ring = this.add.image(this.player.x, this.player.y, 'ring64').setTint(0xffe082).setDepth(40).setScale(0.4);
     this.tweens.add({ targets: ring, scale: 3.6, alpha: 0, duration: 420, onComplete: () => ring.destroy() });
+    if (!this.lowFx) {
+      const ring2 = this.add.image(this.player.x, this.player.y, 'ring64').setTint(0xffffff).setDepth(40).setScale(0.2).setAlpha(0.7);
+      this.tweens.add({ targets: ring2, scale: 5.4, alpha: 0, duration: 560, delay: 70, onComplete: () => ring2.destroy() });
+    }
     this.toast('完美闪避！');
-    audio.bell();
+    audio.dodgeChime();
     this.incStat('perfect_dodges');
     this.engine.emit({ type: 'ON_PERFECT_DODGE', now, x: this.player.x, y: this.player.y });
   }
@@ -901,8 +927,9 @@ export class GameScene extends Phaser.Scene {
     for (const e of this.enemies) {
       if (!e.active) continue;
 
-      // 标记视觉（词缀 tint 优先）
-      const wantTint = e.affix ? e.affix.tint : this.sm.has(e, 'marked') ? 0xcbb3f0 : 0xffffff;
+      // 标记视觉（破防金色 > 词缀 tint > 已标记紫）：broken 期间 Boss 通体镀金（spec §6 破防演出）
+      const wantTint = e.isBoss && this.sm.has(e, 'broken') ? 0xffd54f
+        : e.affix ? e.affix.tint : this.sm.has(e, 'marked') ? 0xcbb3f0 : 0xffffff;
       if (e.baseTint !== wantTint) {
         e.baseTint = wantTint;
         e.restoreTint();
@@ -1448,7 +1475,7 @@ export class GameScene extends Phaser.Scene {
 
   private volcanoBlast(cx: number, cy: number, radius: number, dmg: number, memberIds: number[]) {
     this.drawAoe(cx, cy, radius, 0xff7a3c);
-    this.cameras.main.shake(60, 0.002);
+    this.shake(60, 0.002);
     const hitIds: number[] = [];
     for (const t of this.hash.query(cx, cy, radius)) {
       const e = t as Enemy;
@@ -1899,7 +1926,7 @@ export class GameScene extends Phaser.Scene {
     const tier = this.combo.onKill(this.gameTime);
     if (tier !== null) {
       const idx = COMBO_TIERS.indexOf(tier as (typeof COMBO_TIERS)[number]);
-      this.toast(`⚡ ${tier} 连击 —— ${COMBO_TIER_LINES[idx] ?? ''}`);
+      this.comboTierPresentation(idx, tier);
       this.engine.emit({ type: 'ON_COMBO_TIER', now: this.gameTime, x: ex, y: ey, source: src });
     }
 
@@ -1972,7 +1999,7 @@ export class GameScene extends Phaser.Scene {
         warn.destroy();
         if (this.ended) return;
         this.drawAoe(wx, wy, 90, 0xff3020);
-        this.cameras.main.shake(80, 0.004);
+        this.shake(80, 0.004);
         const d = Math.hypot(this.player.x - wx, this.player.y - wy);
         if (d < 90 && this.gameTime >= this.iframeUntil && !this.dash.isInvuln(this.gameTime)) {
           this.hurtPlayer(enemy.atk * 1.5, null, true);
@@ -2031,11 +2058,26 @@ export class GameScene extends Phaser.Scene {
     }
   }
 
+  /** 处决反馈三件套（spec §6）：2 帧定格 + 骷髅标（updateEnemies 持续显示）+ 金币喷泉 + 专属音效 */
   private executePresentation(enemy: Enemy) {
     this.hitstopFrames = Math.max(this.hitstopFrames, 2); // 处决 2 帧定格（spec §6）
-    const ghost = this.add.image(enemy.x, enemy.y, enemy.def.sprite, 0)
-      .setDepth(40).setTintFill(0xffe082).setAlpha(0.9).setScale(enemy.scaleX);
-    this.tweens.add({ targets: ghost, alpha: 0, scaleY: enemy.scaleY * 1.4, duration: 300, onComplete: () => ghost.destroy() });
+    if (!this.lowFx) {
+      const ghost = this.add.image(enemy.x, enemy.y, enemy.def.sprite, 0)
+        .setDepth(40).setTintFill(0xffe082).setAlpha(0.9).setScale(enemy.scaleX);
+      this.tweens.add({ targets: ghost, alpha: 0, scaleY: enemy.scaleY * 1.4, duration: 300, onComplete: () => ghost.destroy() });
+      // 金色星屑上抛（喷泉质感；纯视觉用 Math.random，不消耗 seeded rng）
+      for (let i = 0; i < 5; i++) {
+        const spark = this.add.image(enemy.x, enemy.y - 8, 'glow64')
+          .setDisplaySize(12, 12).setTint(0xffe082).setBlendMode(Phaser.BlendModes.ADD).setDepth(41);
+        this.tweens.add({
+          targets: spark,
+          x: spark.x + (Math.random() - 0.5) * 92,
+          y: spark.y - 20 - Math.random() * 50,
+          alpha: 0, duration: 380 + Math.random() * 180, ease: 'Cubic.easeOut',
+          onComplete: () => spark.destroy(),
+        });
+      }
+    }
     // 金币喷泉
     for (let i = 0; i < 3; i++) {
       this.dropCoin(enemy.x + this.rng.between(-24, 24), enemy.y + this.rng.between(-16, 16), 0, 1);
@@ -2083,8 +2125,8 @@ export class GameScene extends Phaser.Scene {
     this.hp -= amount;
     this.combo.onHurt(); // 连击扣半不清零
     audio.hurt();
-    this.cameras.main.flash(90, 120, 10, 10);
-    if (saveStore.load().settings.shake) this.cameras.main.shake(80, 0.004);
+    this.hurtPulse(0.85); // 屏边红晕替代全屏 flash（Task 17）
+    this.shake(80, 0.004);
     this.hurtTexUntil = now + 0.18;
     if (attacker && !attacker.isBoss) {
       const d = Math.hypot(attacker.x - this.player.x, attacker.y - this.player.y) || 1;
@@ -2128,7 +2170,7 @@ export class GameScene extends Phaser.Scene {
   bleedPlayer(amount: number) {
     if (this.ended || this.gameTime < this.iframeUntil || this.dash.isInvuln(this.gameTime)) return;
     this.hp -= amount;
-    this.cameras.main.flash(60, 80, 10, 10);
+    this.hurtPulse(0.4); // 磨血级弱红晕
     if (this.hp <= 0) {
       this.hp = 1; // 会议不至于要命：磨到 1 血为止
     }
@@ -2233,7 +2275,7 @@ export class GameScene extends Phaser.Scene {
     switch (key) {
       case 'tripleAxel': {
         // 三周半跳：大范围践踏 + 全场湿滑
-        this.cameras.main.shake(200, 0.006);
+        this.shake(200, 0.006);
         this.drawAoe(px, py, 260, 0x4fc3f7);
         const ids: number[] = [];
         for (const t of this.hash.query(px, py, 260)) {
@@ -2344,7 +2386,7 @@ export class GameScene extends Phaser.Scene {
       }
       case 'boarTrueForm': {
         // 真形降临：践踏 + 全场标记 + 金币雨
-        this.cameras.main.shake(300, 0.008);
+        this.shake(300, 0.008);
         this.drawAoe(px, py, 300, 0xf48fb1);
         const ids: number[] = [];
         for (const t of this.hash.query(px, py, 420)) {
@@ -2623,7 +2665,7 @@ export class GameScene extends Phaser.Scene {
 
   private runStorrowed(params: Record<string, number>) {
     this.toast('⚠ STORROWED! 有 U-Haul 上桥了！');
-    this.cameras.main.shake(300, 0.003);
+    this.shake(300, 0.003);
     audio.bossRoar();
     const cam = this.cameras.main;
     const laneY = this.player.y + this.rng.between(-100, 100);
@@ -2651,7 +2693,7 @@ export class GameScene extends Phaser.Scene {
         if (truck.x >= stopX) {
           tick.remove();
           // 卡在桥下：蹦搬家箱 + 留 20s 掩体
-          this.cameras.main.shake(200, 0.006);
+          this.shake(200, 0.006);
           for (let i = 0; i < params.boxCount; i++) {
             this.spawnEnemy('movingBox', truck.x + this.rng.between(-60, 60), truck.y + this.rng.between(30, 60));
           }
@@ -2695,7 +2737,74 @@ export class GameScene extends Phaser.Scene {
     this.toast(msg);
   }
 
+  // ─────────────────────────── juice 演出（Task 17） ───────────────────────────
+
+  /** 受击屏边红晕（径向渐变纹理脉冲；纹理缺失时退回相机 flash） */
+  private hurtPulse(strength: number) {
+    if (!this.hurtVignette) {
+      this.cameras.main.flash(90, 120, 10, 10);
+      return;
+    }
+    this.tweens.killTweensOf(this.hurtVignette);
+    this.hurtVignette.setAlpha(strength);
+    this.tweens.add({ targets: this.hurtVignette, alpha: 0, duration: 380, ease: 'Cubic.easeOut' });
+  }
+
+  /** 连击档位播报：档位文字弹跳 + 递进音效（spec §6 档位 25/50/100/200） */
+  private comboTierPresentation(tierIdx: number, tier: number) {
+    audio.comboTier(tierIdx);
+    const colors = ['#80d8ff', '#a5d6a7', '#ffd54f', '#ff8a65'];
+    const label = this.add.text(640, 214, `⚡ ${tier} 连击`, {
+      fontFamily: 'serif', fontSize: `${30 + tierIdx * 6}px`, color: colors[tierIdx] ?? '#ffd54f',
+      stroke: '#000', strokeThickness: 6,
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(1300).setScale(0);
+    const line = this.add.text(640, 252, COMBO_TIER_LINES[tierIdx] ?? '', {
+      fontFamily: 'serif', fontSize: '18px', color: '#e8d8a0', stroke: '#000', strokeThickness: 4,
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(1300).setAlpha(0);
+    this.tweens.add({ targets: label, scale: 1, duration: 320, ease: 'Back.easeOut' });
+    this.tweens.add({ targets: line, alpha: 1, duration: 200, delay: 140 });
+    this.tweens.add({
+      targets: [label, line], alpha: 0, y: '-=26', duration: 500, delay: 1100, ease: 'Cubic.easeIn',
+      onComplete: () => { label.destroy(); line.destroy(); },
+    });
+  }
+
+  /** 破防演出（BossDirector 回调）：HUD 韧性条碎裂闪光 + 金色碎片飞溅 */
+  postureBreakFx() {
+    // 韧性条位置（updateHud 中 340,72,600,6）
+    const flash = this.add.rectangle(640, 75, 604, 12, 0xffe082, 1).setScrollFactor(0).setDepth(1005);
+    this.tweens.add({ targets: flash, alpha: 0, scaleY: 3, duration: 360, ease: 'Cubic.easeOut', onComplete: () => flash.destroy() });
+    if (this.lowFx) return;
+    for (let i = 0; i < 10; i++) {
+      const shard = this.add.rectangle(340 + Math.random() * 600, 75, 4 + Math.random() * 8, 4, 0xe8c86a, 1)
+        .setScrollFactor(0).setDepth(1005).setAngle(Math.random() * 90 - 45);
+      this.tweens.add({
+        targets: shard,
+        x: shard.x + (Math.random() - 0.5) * 140,
+        y: shard.y + 30 + Math.random() * 90,
+        angle: shard.angle + (Math.random() - 0.5) * 260,
+        alpha: 0,
+        duration: 520 + Math.random() * 260,
+        ease: 'Cubic.easeIn',
+        onComplete: () => shard.destroy(),
+      });
+    }
+  }
+
+  /** Boss 战外的火鸡环境咯咯声（节流在 AudioSystem，另加随机间隔） */
+  private maybeGobble(now: number) {
+    if (now < this.nextGobbleAt) return;
+    this.nextGobbleAt = now + 9 + Math.random() * 8;
+    if (this.bossDirector.activeBoss?.active) return; // Boss 战内不点缀
+    const hasTurkey = this.enemies.some((e) => e.active && (e.def.id === 'turkeySmall' || e.def.id === 'turkeyBig'));
+    if (hasTurkey) audio.turkeyGobble();
+  }
+
   private createHud() {
+    // 受击红晕层（HUD 之上、toast 之下）
+    this.hurtVignette = this.textures.exists('hurtVignette')
+      ? this.add.image(640, 360, 'hurtVignette').setDisplaySize(1280, 720).setScrollFactor(0).setDepth(1200).setAlpha(0)
+      : null;
     this.hud = this.add.graphics().setScrollFactor(0).setDepth(1000);
     const mono = { fontFamily: 'monospace' };
     this.timeText = this.add.text(640, 26, '', { ...mono, fontSize: '26px', color: '#e8c86a' }).setOrigin(0.5).setScrollFactor(0).setDepth(1001);

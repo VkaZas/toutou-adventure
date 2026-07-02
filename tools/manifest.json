@@ -1726,6 +1726,126 @@
       "outW": 256,
       "outH": 64,
       "prompt": "game UI button background, very wide 4:1 rounded rectangle bar, warm dark gradient with a thin gold outline and a subtle top bevel highlight, blank center, no text"
+    },
+    {
+      "id": "ic_iceBallet",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a ballet slipper gliding on gleaming ice leaving a curved spray of ice crystals with a tiny sharp speech line, game skill icon, bold readable silhouette, dark rounded-square background split diagonally into an icy cyan-blue half and an amber-gold half, thin gold border"
+    },
+    {
+      "id": "ic_seqStorm",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a glowing DNA double helix swirling inside a splashing wave of water droplets, game skill icon, bold readable silhouette, dark rounded-square background split diagonally into a violet-purple half and an icy cyan-blue half, thin gold border"
+    },
+    {
+      "id": "ic_scooperAlliance",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a litter scoop crossed with an angry speech bubble above a small green stink cloud, game skill icon, bold readable silhouette, dark rounded-square background split diagonally into an amber-gold half and a warm cream-orange half, thin gold border"
+    },
+    {
+      "id": "ic_codePigRush",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a pair of curly code brackets with a small pink boar charging straight through them leaving a dust burst, game skill icon, bold readable silhouette, dark rounded-square background split diagonally into an amber-gold half and a rose-pink half, thin gold border"
+    },
+    {
+      "id": "ic_catQuake",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a cat paw print and a boar hoof print side by side with jagged ground cracks radiating between them, game skill icon, bold readable silhouette, dark rounded-square background split diagonally into a warm cream-orange half and a rose-pink half, thin gold border"
+    },
+    {
+      "id": "ic_labBoar",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a laboratory erlenmeyer flask with a tiny pink boar bursting out of the bubbling glowing liquid, game skill icon, bold readable silhouette, dark rounded-square background split diagonally into a violet-purple half and a rose-pink half, thin gold border"
+    },
+    {
+      "id": "ic_poolParty",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a grumpy soaked cat sitting inside an inflatable pool ring on rippling water with a small stink whiff, game skill icon, bold readable silhouette, dark rounded-square background split diagonally into an icy cyan-blue half and a warm cream-orange half, thin gold border"
+    },
+    {
+      "id": "ic_icedBoba",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a frosty bubble tea cup packed with ice cubes and dark boba pearls, its straw striped like a DNA helix, game skill icon, bold readable silhouette, dark rounded-square background split diagonally into an amber-gold half and a violet-purple half, thin gold border"
+    },
+    {
+      "id": "ic_contract996",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a single small parchment contract sheet with dense fine-print lines and a clock face printed on it, a big round red wax seal stamp on its corner, the sheet floating centered with clear dark margins around it, game item icon, bold readable silhouette, dark charcoal rounded-square background with thin gold border, dark corners"
+    },
+    {
+      "id": "ic_scapegoat",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a single small parchment contract sheet with one heavy black cooking pot printed on it, a big round red wax seal stamp on its corner, the sheet floating centered with clear dark margins around it, game item icon, bold readable silhouette, dark charcoal rounded-square background with thin gold border, dark corners"
+    },
+    {
+      "id": "ic_crossDept",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "an official contract paper sheet with two bold arrows crossing between two office desk symbols, marked by a big round red wax seal stamp in the corner, game item icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_inflation",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a single small parchment contract sheet with a steep rising red arrow chart and a tiny bubble tea cup printed on it, a big round red wax seal stamp on its corner, sheet centered inside a very dark charcoal rounded-square frame with thin gold border, the dark charcoal color filling the entire canvas edge to edge, game item icon, bold readable silhouette"
     }
   ]
 }

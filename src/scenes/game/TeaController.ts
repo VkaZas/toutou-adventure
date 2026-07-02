@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import type { GameScene } from '../GameScene';
+import { audio } from '../../systems/AudioSystem';
 import { TEA_SHOPS, PURCHASE_CD, TAKEOUT_MULT, LOYALTY_NTH_FREE, type TeaItem } from '../../data/teaMenus';
 import { CHARM_BY_ID } from '../../data/charms';
 import type { ExtraMods } from './PlayerStats';
@@ -123,6 +124,7 @@ export class TeaController {
     if (!this.takeout || this.game.ended) return;
     const item = this.takeout;
     this.takeout = null;
+    audio.sipBoba();
     this.applyBuff(item);
     this.game.toast(`外带的 ${item.nameZh} —— 咕咚咕咚`);
   }

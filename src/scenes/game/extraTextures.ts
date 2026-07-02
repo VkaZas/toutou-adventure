@@ -144,6 +144,22 @@ export function createGameTextures(scene: Phaser.Scene): void {
   g.clear();
 
   g.destroy();
+
+  // 受击屏边红晕（替代全屏 flash 的高级反馈，Task 17）：径向渐变 canvas 纹理
+  if (!scene.textures.exists('hurtVignette')) {
+    const canvas = scene.textures.createCanvas('hurtVignette', 320, 180);
+    if (canvas) {
+      const ctx = canvas.getContext();
+      const grad = ctx.createRadialGradient(160, 90, 55, 160, 90, 185);
+      grad.addColorStop(0, 'rgba(140,12,12,0)');
+      grad.addColorStop(0.55, 'rgba(140,12,12,0.06)');
+      grad.addColorStop(0.85, 'rgba(150,14,14,0.5)');
+      grad.addColorStop(1, 'rgba(160,16,16,0.95)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 320, 180);
+      canvas.refresh();
+    }
+  }
 }
 
 /** 街区装饰键 → 程序化纹理映射（districts.ts 的 deco_* 键落到 4 类剪影） */

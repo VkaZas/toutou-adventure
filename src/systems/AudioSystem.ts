@@ -22,7 +22,8 @@ export class AudioSystem {
         return false;
       }
     }
-    if (this.ctx.state === 'suspended') void this.ctx.resume();
+    // 后台标签页/自动播放策略下 context 可能 suspended：尝试恢复，恢复不了就静默跳过
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => { /* 等下一次用户手势 */ });
     this.master!.gain.value = saveStore.load().settings.volume * 0.5;
     return this.ctx.state === 'running';
   }
@@ -50,7 +51,7 @@ export class AudioSystem {
     osc.stop(ctx.currentTime + dur + 0.05);
   }
 
-  private noise(dur: number, vol: number, lowpass = 800) {
+  private noise(dur: number, vol: number, lowpass = 800, filterType: BiquadFilterType = 'lowpass') {
     if (!this.ensure()) return;
     const ctx = this.ctx!;
     const len = Math.ceil(ctx.sampleRate * dur);
@@ -60,12 +61,17 @@ export class AudioSystem {
     const src = ctx.createBufferSource();
     src.buffer = buf;
     const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
+    filter.type = filterType;
     filter.frequency.value = lowpass;
     const gain = ctx.createGain();
     gain.gain.value = vol;
     src.connect(filter).connect(gain).connect(this.master!);
     src.start();
+  }
+
+  /** 延迟触发小工具（合成序列用；ctx 不可用时 tone/noise 自己会静默跳过） */
+  private at(ms: number, fn: () => void) {
+    setTimeout(fn, ms);
   }
 
   sweep() {
@@ -127,14 +133,90 @@ export class AudioSystem {
     }
   }
 
-  /** 暗色氛围底噪（缓慢小调双音漂移） */
+  // ─────────────────────────── Task 17 新增音效 ───────────────────────────
+
+  /** 收银「叮」（奶茶/网购付款）：高频双铃 + 抽屉合上的轻噪 */
+  cashRegister() {
+    if (!this.gate('cash', 120)) return;
+    this.tone(1568, 0.28, 'sine', 0.14);
+    this.tone(2093, 0.22, 'sine', 0.08);
+    this.at(70, () => this.noise(0.05, 0.05, 3200));
+  }
+
+  /** 吸奶茶啵啵声（Q 使用外带）：三连低频「啵」上滑 + 尾口咕咚 */
+  sipBoba() {
+    if (!this.gate('sip', 300)) return;
+    for (let i = 0; i < 3; i++) {
+      this.at(i * 110, () => this.tone(180 + i * 40, 0.09, 'sine', 0.14, 420 + i * 60));
+    }
+    this.at(360, () => this.tone(300, 0.16, 'sine', 0.1, 130));
+  }
+
+  /** 火鸡咯咯（Boss 战外低频环境点缀）：一串短促下行「咯」，音量极低 + 长节流 */
+  turkeyGobble() {
+    if (!this.gate('gobble', 7000)) return;
+    const n = 4 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < n; i++) {
+      this.at(i * 90, () => this.tone(250 - i * 18 + Math.random() * 20, 0.07, 'square', 0.028, 150));
+    }
+  }
+
+  /** 完美闪避钟音（清脆高频铃，与深沉 bell 区分） */
+  dodgeChime() {
+    if (!this.gate('chime', 200)) return;
+    this.tone(1318.5, 0.5, 'sine', 0.14);
+    this.tone(1975.5, 0.4, 'sine', 0.07);
+    this.at(60, () => this.tone(2637, 0.3, 'sine', 0.04));
+  }
+
+  /** 破防碎裂：闷响 + 高频噪声崩裂 + 三粒下行玻璃碴 */
+  shatter() {
+    if (!this.gate('shatter', 400)) return;
+    this.tone(90, 0.3, 'square', 0.16, 45);
+    this.noise(0.3, 0.16, 2600, 'highpass');
+    for (const [ms, f] of [[60, 1900], [130, 1500], [210, 1150]] as const) {
+      this.at(ms, () => this.tone(f, 0.12, 'triangle', 0.06, f * 0.7));
+    }
+  }
+
+  /** QTE 成功：快速上行三连音（比 levelUp 更「弹」） */
+  qteSuccess() {
+    this.tone(659, 0.14, 'triangle', 0.16);
+    this.at(90, () => this.tone(880, 0.14, 'triangle', 0.16));
+    this.at(180, () => this.tone(1318.5, 0.4, 'triangle', 0.18));
+  }
+
+  /** QTE 失败：软「咘呜」下滑（无惩罚，音色也不重） */
+  qteFail() {
+    this.tone(220, 0.35, 'triangle', 0.12, 110);
+    this.at(160, () => this.tone(147, 0.45, 'triangle', 0.09, 98));
+  }
+
+  /** 连击档位递进音（tierIdx 0-3 逐档升调，最后档补一记高音） */
+  comboTier(tierIdx: number) {
+    const base = 523 * Math.pow(1.19, tierIdx); // 每档约升三度
+    this.tone(base, 0.16, 'triangle', 0.15);
+    this.at(90, () => this.tone(base * 1.5, 0.28, 'triangle', 0.16));
+    if (tierIdx >= 3) this.at(200, () => this.tone(base * 2, 0.4, 'triangle', 0.14));
+  }
+
+  /** Boss 登场低鸣（立绘演出底衬）：亚低频慢涌 + 远处滚雷噪 */
+  bossIntro() {
+    if (!this.gate('bossIntro', 1500)) return;
+    this.tone(48, 2.2, 'sine', 0.24, 36);
+    this.tone(72, 1.8, 'sine', 0.1, 54);
+    this.noise(1.4, 0.08, 160);
+  }
+
+  /** 城市黄昏氛围底噪（比前作暗色小调明亮：A 大调三和音 + 高位微光） */
   startAmbient() {
     if (!this.ensure() || this.ambientNodes.length > 0) return;
     const ctx = this.ctx!;
     for (const [freq, vol] of [
-      [55, 0.05],
-      [82.4, 0.03],
-      [110, 0.018],
+      [110, 0.038],   // A2 底
+      [164.8, 0.024], // E3 五度
+      [277.2, 0.014], // C#4 大三度（亮色来源）
+      [440, 0.006],   // A4 微光
     ] as const) {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -143,8 +225,8 @@ export class AudioSystem {
       osc.type = 'sine';
       osc.frequency.value = freq;
       gain.gain.value = vol;
-      lfo.frequency.value = 0.05 + Math.random() * 0.08;
-      lfoGain.gain.value = vol * 0.5;
+      lfo.frequency.value = 0.12 + Math.random() * 0.14; // 比前作稍快的漂移=更有生气
+      lfoGain.gain.value = vol * 0.45;
       lfo.connect(lfoGain).connect(gain.gain);
       osc.connect(gain).connect(this.master!);
       osc.start();
@@ -167,8 +249,8 @@ export class AudioSystem {
 
   setPaused(paused: boolean) {
     if (!this.ctx) return;
-    if (paused) void this.ctx.suspend();
-    else void this.ctx.resume();
+    if (paused) this.ctx.suspend().catch(() => { /* closed 等状态：忽略 */ });
+    else this.ctx.resume().catch(() => { /* 无手势/后台：忽略 */ });
   }
 }
 

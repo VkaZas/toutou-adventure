@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import type { GameScene } from './GameScene';
 import { QTE_LINES } from '../data/dialogue';
 import { audio } from '../systems/AudioSystem';
+import { saveStore } from '../meta/save';
 
 interface QteData {
   game: GameScene;
@@ -129,8 +130,8 @@ export class QteOverlay extends Phaser.Scene {
       // 全屏金闪
       const flash = this.add.rectangle(640, 360, 1280, 720, 0xffd54f, 0.75).setDepth(20);
       this.tweens.add({ targets: flash, alpha: 0, duration: 420, ease: 'Cubic.easeOut' });
-      this.cameras.main.shake(160, 0.004);
-      audio.levelUp();
+      if (saveStore.load().settings.shake) this.cameras.main.shake(160, 0.004);
+      audio.qteSuccess();
       // 金色星屑
       for (let i = 0; i < 14; i++) {
         const s = this.add.image(950 + (Math.random() - 0.5) * 60, 400, 'glow64')
@@ -145,7 +146,7 @@ export class QteOverlay extends Phaser.Scene {
       }
     } else {
       chip.setTint(0xb0b0c0);
-      audio.hurt();
+      audio.qteFail();
     }
 
     // miss 蔫 2s；成功稍快收场

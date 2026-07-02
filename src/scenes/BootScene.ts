@@ -71,7 +71,7 @@ const IMAGES: [string, string][] = [
   ['ground_cambridge', 'ground_cambridge'],
 ];
 
-/** 技能/升阶/属性 icon（blessings/upgrades 表 icon 键，与文件名一致）——58 枚 */
+/** 技能/升阶/属性 icon（blessings/upgrades 表 icon 键，与文件名一致）——70 枚 */
 const ICON_KEYS = [
   // 属性小卡
   'ic_attrAtk', 'ic_attrCooldown', 'ic_attrCrit', 'ic_attrGold', 'ic_attrHp', 'ic_attrPickup', 'ic_attrSpeed',
@@ -87,6 +87,11 @@ const ICON_KEYS = [
   'ic_up_forRecursion', 'ic_up_forWhileTrue', 'ic_up_lectureMegaphone', 'ic_up_lecturePointBlank',
   'ic_up_mineBio', 'ic_up_mineChain', 'ic_up_furStatic', 'ic_up_furMoltSeason',
   'ic_up_chargeTwin', 'ic_up_chargeWild', 'ic_up_stompQuake', 'ic_up_stompTreasure',
+  // 双重祝福 ×8（duos.ts icon 键，Task 17）
+  'ic_iceBallet', 'ic_seqStorm', 'ic_scooperAlliance', 'ic_codePigRush',
+  'ic_catQuake', 'ic_labBoar', 'ic_poolParty', 'ic_icedBoba',
+  // 加班契约 ×4（contracts.ts icon 键，Task 17）
+  'ic_contract996', 'ic_scapegoat', 'ic_crossDept', 'ic_inflation',
 ];
 
 /** batch 2：UI 框/天气/家具/遗物/奶茶杯/猪玩具/胜利插画/来源配图（键=文件名） */

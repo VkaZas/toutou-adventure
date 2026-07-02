@@ -1,4 +1,4 @@
-import type Phaser from 'phaser';
+import Phaser from 'phaser';
 import type { Enemy } from '../entities/Enemy';
 import type { GameScene } from '../scenes/GameScene';
 import {
@@ -59,6 +59,10 @@ export class BossDirector {
   private leashing = false;
   /** 唠叨光环视觉 */
   private aura: Phaser.GameObjects.Image | null = null;
+  /** 破防期间的金色描边光晕（broken 4s，Task 17 演出） */
+  private brokenGlow: Phaser.GameObjects.Image | null = null;
+  /** 攻击姿态帧交替（frame 2/3） */
+  private poseFlip = false;
   private notes: Note[] = [];
   private boomerangs: Boomerang[] = [];
   private invites: Invite[] = [];
@@ -99,6 +103,7 @@ export class BossDirector {
     const intro = g.add.text(660, 430, def.intro, { fontFamily: 'serif', fontSize: '19px', color: '#e0d8c8', wordWrap: { width: 480 } })
       .setScrollFactor(0).setDepth(1391);
     g.tweens.add({ targets: portrait, x: 320, duration: 400, ease: 'Cubic.easeOut' });
+    audio.bossIntro(); // 登场低鸣（立绘底衬）
     g.time.delayedCall(2000, () => {
       for (const o of [dim, portrait, name, title, intro]) o.destroy();
     });
@@ -149,9 +154,22 @@ export class BossDirector {
     g.applyStatusTo(e, 'broken', 1, 1);
     g.incStat('posture_breaks');
     g.engine.emit({ type: 'ON_POSTURE_BREAK', now: g.gameTime, target: e, x: e.x, y: e.y, source: { damageType: 'melee', procDepth: 1 } });
-    g.cameras.main.shake(200, 0.008);
+    g.shake(200, 0.008);
     g.toast(`${e.def.nameZh} 破防了！`);
-    audio.execute();
+    audio.shatter();
+    g.postureBreakFx(); // 韧性条碎裂闪光 + 金色碎片
+    // broken 期间 Boss 金色描边光晕（tint 镀金在 GameScene updateEnemies）
+    this.brokenGlow?.destroy();
+    this.brokenGlow = g.add.image(e.x, e.y, 'glow64')
+      .setTint(0xffd54f).setDisplaySize(e.radius * 4.4, e.radius * 4.4)
+      .setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.5).setDepth(e.depth - 0.5);
+    const glowRef = this.brokenGlow;
+    g.time.delayedCall(4000, () => {
+      if (this.brokenGlow === glowRef) {
+        this.brokenGlow.destroy();
+        this.brokenGlow = null;
+      }
+    });
     // 小 Dave 特化：破盾返还（封顶其最大生命 18%）+ 眩晕（posture 自带 2s）
     if (this.def?.id === 'dave' && this.activeBoss && e.id === this.activeBoss.id) {
       const shield = this.def.moves.find((m) => m.key === 'achievement_shield');
@@ -225,6 +243,10 @@ export class BossDirector {
     this.updateBoomerangs(dt, now, boss);
     this.updateInvites(now);
     if (this.aura) this.aura.setPosition(boss.x, boss.y).setAlpha(0.16 + Math.sin(now * 3) * 0.05);
+    if (this.brokenGlow) {
+      this.brokenGlow.setPosition(boss.x, boss.y).setDepth(boss.depth - 0.5)
+        .setAlpha(0.38 + Math.sin(now * 9) * 0.14); // 金边脉动
+    }
   }
 
   private hurt(amount: number, attacker: Enemy | null): void {
@@ -286,6 +308,10 @@ export class BossDirector {
       const next = this.nextMoveAt.get(m.key) ?? 0;
       if (now < next) continue;
       this.nextMoveAt.set(m.key, now + interval);
+
+      // 出招瞬间切图集攻击帧（frame 2/3 交替，spec §11）
+      this.poseFlip = !this.poseFlip;
+      boss.showPose(this.poseFlip ? 2 : 3, 0.55);
 
       switch (m.key) {
         case 'chat_bubbles': {
@@ -579,6 +605,8 @@ export class BossDirector {
     this.game.director.setRateMult('boss', 1);
     this.aura?.destroy();
     this.aura = null;
+    this.brokenGlow?.destroy();
+    this.brokenGlow = null;
     for (const n of this.notes) n.sprite.destroy();
     this.notes = [];
     for (const b of this.boomerangs) b.sprite.destroy();
@@ -593,6 +621,10 @@ export class BossDirector {
     if (this.aura) {
       this.aura.x += dx;
       this.aura.y += dy;
+    }
+    if (this.brokenGlow) {
+      this.brokenGlow.x += dx;
+      this.brokenGlow.y += dy;
     }
     for (const n of this.notes) {
       n.sprite.x += dx;
