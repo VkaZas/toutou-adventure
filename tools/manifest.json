@@ -491,6 +491,1241 @@
       "outW": 256,
       "outH": 256,
       "prompt": "seamless tileable top-down campus texture, red brick herringbone pavement with chalk formula scribbles, muted game ground tile"
+    },
+    {
+      "id": "ic_freestyle",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a dynamic freestyle swimming arm stroke flinging an arc of water droplets, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_ballet",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a pink ballet pointe shoe spinning on tip with elegant swirl motion lines, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_iceStep",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a figure skate blade carving a curved trail of glittering ice crystals, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_breathe",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a cluster of air bubbles rising and breaking the water surface with a fresh sparkling breath, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_ligament",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a dancer's stretched leg in a deep split with elastic tension lines and a small star of pain-and-gain, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_tripleAxel",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a figure skater silhouette mid triple-axel jump wrapped in three spinning golden trail rings, legendary radiant glow, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_scSeq",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a lab micropipette dispensing a glowing droplet onto a strip of colorful DNA sequencing bands, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_volcanoPlot",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a volcano plot scatter chart whose red significant dots erupt upward like a real volcano plume, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_diffExpr",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "two contrasting glowing bar-chart columns, one red one blue, crowned by a bright significance asterisk, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_clustering",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "three colored dot clusters being lassoed and pulled toward one glowing centroid point, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_cytof",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a metallic multi-channel nozzle firing five different colored detection beams in a fan spread, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_rstudioSuite",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a glowing laptop running a code pipeline with tiny charts auto-popping above it in sequence, legendary golden glow, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_summonBug",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a cute round software bug beetle with blinking antennae orbiting a glowing curly code bracket, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_forLoop",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a glowing loop arrow threading through a chain of four small code blocks and returning to start, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_lectureAura",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "concentric nagging speech-wave rings radiating outward from a small tireless talking mouth, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_niben",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "two comic speech bubbles slamming head-on with a lightning spark of rebuttal between them, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_buyDress",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a cute little dress on a hanger with a swinging price tag and happy sparkles, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_refactor",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a broom sweeping tangled messy code blocks into one clean glowing tidy stack, legendary golden glow, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_pooMine",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a cartoon poop pile fitted with a blinking red landmine trigger button and wavy stink lines, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_howl",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a cat head silhouette yowling at a crescent moon with piercing jagged sound waves, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_dantaDash",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a blurred cat streak shooting across the frame leaving chaotic zigzag speed lines, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_furAura",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a soft ring-shaped cloud of drifting fluffy cat fur tufts, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_catAssist",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "two cat paws doing a teamwork fist-bump with a tiny heart above, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_demolition",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a wrecking ball shaped like a curled-up cat smashing through a brick wall, legendary golden glow, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_pigCharge",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a small wild boar in full sprint silhouette with a burst of dust behind it, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_pigStomp",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a heavy pig hoof stomping down with radial shockwave rings, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_rootUp",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a boar snout plowing up the ground, flipping dirt clumps and one surprised worm into the air, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_humWave",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a pig snout emitting a powerful cone-shaped piercing sound wave, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_boarBlood",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a drop of glowing crimson blood above a curved boar tusk emblem, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_boarKing",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a massive regal boar head wearing a golden crown, legendary radiant glow, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_boarTrueForm",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a majestic boar goddess silhouette with translucent fairy wings and a flower crown radiating divine golden light, legendary, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_attrAtk",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a protein powder shaker bottle stamped with a flexing arm emblem, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_attrSpeed",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a brand-new sporty running shoe with bold speed lines, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_attrCooldown",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a stopwatch with glowing hands spinning fast backwards, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_attrPickup",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a comically long stretching arm scooping up scattered gold coins, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_attrCrit",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a sharp golden eagle eye with a crosshair pupil, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_attrGold",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a small open ledger book with a gold coin and a tidy pencil checkmark, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_attrHp",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a warm bento lunch box with rice and steam curling into a tiny heart, game skill icon, bold readable silhouette, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "ic_up_balletBlack",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a dramatic black swan dancer silhouette flaring dark feathers, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_balletWhite",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a serene white swan gliding with soft healing sparkles trailing its wings, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_dashButterfly",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a butterfly-stroke double-arm splash bursting forward like open wings, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_dashBackstroke",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a relaxed swimmer floating on their back drifting along a long lazy wave, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_seqWholeGenome",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a full spiral DNA double helix swept by an extra-wide glowing scanner beam, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_seqSpatial",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a tissue-map grid dotted with glowing colored spatial spots and tiny location pins, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_volcanoTwoTail",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a symmetric statistical bell curve with both tails erupting in twin flames, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_volcanoSignif",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a giant glowing triple asterisk hovering over an erupting scatter plot, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_forWhileTrue",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "an infinity-loop arrow glowing red-hot, spinning out of control with sparks, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_forRecursion",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "an arrow spiraling inward through ever-smaller glowing copies of itself, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_lectureMegaphone",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a megaphone blasting giant concentric speech rings across the frame, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_lecturePointBlank",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a huge mouth shouting point-blank at a tiny stunned face with a sweat drop, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_mineBio",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a cartoon poop mine inside a biohazard warning triangle leaking green fumes, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_mineChain",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "three linked cartoon poop mines connected by a sparking fuse, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_furMoltSeason",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "an exploding blizzard ring of countless fluffy cat fur tufts, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_furStatic",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a fur tuft crackling with jagged static electricity sparks, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_chargeWild",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a battle-scarred boar skull ramming forward with heavy impact crack lines, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_chargeTwin",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "two small boars charging shoulder to shoulder leaving twin dust trails, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_stompQuake",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a mighty hoof stomp splitting the ground with a wide earthquake fissure, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "ic_up_stompTreasure",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a pig hoof kicking up soil to reveal buried glittering gold coins, game skill icon, bold readable silhouette, dark rounded-square background with ornate gold border"
+    },
+    {
+      "id": "relic_earplugs",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a pair of soft squishy orange foam earplugs, blissful silence sparkle, game item sprite"
+    },
+    {
+      "id": "relic_bigPie",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "an oversized golden promise-pie flatbread with a dreamy sparkle and one honest bite taken, game item sprite"
+    },
+    {
+      "id": "relic_pastaFork",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a fancy silver fork with spaghetti perfectly twirled around it, one basil leaf, game item sprite"
+    },
+    {
+      "id": "relic_ooo",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a glowing email envelope stamped with a tiny beach umbrella and sunglasses, out-of-office vacation vibe, game item sprite"
+    },
+    {
+      "id": "relic_coffeeCoupon",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a paper coffee coupon ticket with a steaming cup stamp and dashed cut-out border, game item sprite"
+    },
+    {
+      "id": "relic_labGloves",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a pair of blue nitrile laboratory gloves, one snapped at the wrist, game item sprite"
+    },
+    {
+      "id": "relic_redSoxCap",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a worn navy baseball cap with a red sock emblem, game item sprite"
+    },
+    {
+      "id": "relic_charlieCard",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a white plastic transit smart card with a round red emblem and a tap sparkle, game item sprite"
+    },
+    {
+      "id": "relic_pigHairpin",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a tiny pink pig-shaped hairpin with a glossy shine, game item sprite"
+    },
+    {
+      "id": "relic_waterproofBuds",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a pair of waterproof wireless earbuds beaded with tiny water droplets and a music note, game item sprite"
+    },
+    {
+      "id": "home_tv",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a retro-modern flat television on a low wooden media stand, screen glowing softly with a finance channel chart, cozy home furniture sprite"
+    },
+    {
+      "id": "home_sofa",
+      "cell": 128,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a comfy overstuffed two-seat sofa with mismatched throw pillows and a folded blanket, cozy home furniture sprite"
+    },
+    {
+      "id": "home_catTree",
+      "cell": 128,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a tall multi-level cat tree with sisal scratching posts, a hammock level and a dangling feather toy, cozy home furniture sprite"
+    },
+    {
+      "id": "home_fishTank",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a glowing aquarium fish tank on a small stand, tiny orange fish, bubbles and one plastic castle, cozy home furniture sprite"
+    },
+    {
+      "id": "home_scratchBoard",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a well-loved cardboard cat scratching board covered in proud claw marks, cozy home furniture sprite"
+    },
+    {
+      "id": "home_bookshelf",
+      "cell": 128,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a tall wooden bookshelf stuffed with colorful science books, journals and one tiny pig figurine, cozy home furniture sprite"
+    },
+    {
+      "id": "home_medalWall",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a wall display board of swimming and figure-skating medals and ribbons with a small spotlight, cozy home furniture sprite"
+    },
+    {
+      "id": "home_fridge",
+      "cell": 128,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a large double-door refrigerator covered in cute fridge magnets and takeout menus, cozy home furniture sprite"
+    },
+    {
+      "id": "home_balconyGarden",
+      "cell": 128,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a balcony planter garden with flower pots, hanging vines and a tiny watering can, cozy home furniture sprite"
+    },
+    {
+      "id": "home_bigBed",
+      "cell": 128,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a big cozy double bed with a fluffy duvet, two pillows and a cat-sized dent on top, cozy home furniture sprite"
+    },
+    {
+      "id": "wx_overcast",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a flat grey overcast cloud, dull, deadpan and utterly unremarkable, weather forecast game icon, bold readable symbol, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "wx_sunny",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a bright cheerful sun with crisp warm rays, weather forecast game icon, bold readable symbol, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "wx_noreaster",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a fierce snowstorm cloud hurling slanted snow with angry wind streaks, weather forecast game icon, bold readable symbol, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "wx_rainy",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a rain cloud with fat falling raindrops and one small puddle splash, weather forecast game icon, bold readable symbol, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "wx_muggy",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a steamy sun behind humid haze wiggle lines with a single sweat drop, weather forecast game icon, bold readable symbol, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "wx_fourSeasons",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "prompt": "a circle split into four quadrants showing sun, raindrops, snowflake and a wind-blown leaf, weather forecast game icon, bold readable symbol, dark rounded-square background with thin gold border"
+    },
+    {
+      "id": "cup_ht_grape",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a clear bubble tea cup of purple grape smoothie topped with whole peeled grapes, fat straw, drink item sprite"
+    },
+    {
+      "id": "cup_gc_panda",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a bubble tea cup with layered black-and-white panda milk foam and black tapioca pearls, drink item sprite"
+    },
+    {
+      "id": "cup_yf_mango",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a clear cup of golden mango pomelo sago dessert drink with mango chunks glowing, drink item sprite"
+    },
+    {
+      "id": "cup_cx_oolong",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "an imperial red-and-gold milk tea cup of oolong with a tiny palace curtain tassel charm on the straw, drink item sprite"
+    },
+    {
+      "id": "cup_ts_paw",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a bubble tea cup with dripping tiger-stripe brown sugar syrup streaks and a cream top, drink item sprite"
+    },
+    {
+      "id": "cup_kf_hug",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a matcha green milk tea cup wrapped in a label with a panda paw print hug, drink item sprite"
+    },
+    {
+      "id": "cup_generic_milk",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a classic milk tea cup with tapioca pearls and a fat colorful straw, drink item sprite"
+    },
+    {
+      "id": "cup_generic_fruit",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a bright iced fruit tea cup with lemon and orange slices and a mint leaf, drink item sprite"
+    },
+    {
+      "id": "cup_dk_iced",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a watery pale iced americano coffee in a plastic cup with a pink-and-orange straw, slightly sad, drink item sprite"
+    },
+    {
+      "id": "cup_dk_munchkin",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a small paper box of round glazed donut hole munchkins with one rolling out, snack item sprite"
+    },
+    {
+      "id": "pig_base",
+      "cell": 80,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a cute chubby round wild boar piglet toy, front view facing camera, tiny tusks, big innocent shiny eyes, short stubby legs, soft plush toy look, standing"
+    },
+    {
+      "id": "pig_frostMane",
+      "cell": 80,
+      "grid": [
+        1,
+        1
+      ],
+      "ref": "pig_base",
+      "prompt": "the same piglet toy with an icy frost-blue mane of frozen crystal spikes along its back and a puff of frosty breath"
+    },
+    {
+      "id": "pig_flameHoof",
+      "cell": 80,
+      "grid": [
+        1,
+        1
+      ],
+      "ref": "pig_base",
+      "prompt": "the same piglet toy with tiny orange flames flickering around all four hooves"
+    },
+    {
+      "id": "pig_moonHum",
+      "cell": 80,
+      "grid": [
+        1,
+        1
+      ],
+      "ref": "pig_base",
+      "prompt": "the same piglet toy tinted dreamy indigo with a glowing crescent moon mark on its forehead and a floating music note"
+    },
+    {
+      "id": "pig_kingPig",
+      "cell": 80,
+      "grid": [
+        1,
+        1
+      ],
+      "ref": "pig_base",
+      "prompt": "the same piglet toy wearing an oversized golden crown and a tiny red royal cape"
+    },
+    {
+      "id": "pig_mudRoller",
+      "cell": 80,
+      "grid": [
+        1,
+        1
+      ],
+      "ref": "pig_base",
+      "prompt": "the same piglet toy gleefully coated in dripping brown mud with little mud splashes around it"
+    },
+    {
+      "id": "pig_goldTooth",
+      "cell": 80,
+      "grid": [
+        1,
+        1
+      ],
+      "ref": "pig_base",
+      "prompt": "the same piglet toy grinning wide to show one shiny gold tooth with a coin sparkle"
+    },
+    {
+      "id": "pig_pajamaPig",
+      "cell": 80,
+      "grid": [
+        1,
+        1
+      ],
+      "ref": "pig_base",
+      "prompt": "the same piglet toy in striped pajamas and a droopy nightcap, sleepy half-closed eyes"
+    },
+    {
+      "id": "pig_scholarPig",
+      "cell": 80,
+      "grid": [
+        1,
+        1
+      ],
+      "ref": "pig_base",
+      "prompt": "the same piglet toy wearing round glasses and a graduation cap, hugging a tiny statistics book"
+    },
+    {
+      "id": "pig_springPig",
+      "cell": 80,
+      "grid": [
+        1,
+        1
+      ],
+      "ref": "pig_base",
+      "prompt": "the same piglet toy with a coiled metal spring for its lower body, mid-bounce"
+    },
+    {
+      "id": "pig_bobaPig",
+      "cell": 80,
+      "grid": [
+        1,
+        1
+      ],
+      "ref": "pig_base",
+      "prompt": "the same piglet toy happily hugging a boba milk tea cup almost as big as itself"
+    },
+    {
+      "id": "pig_gardenPig",
+      "cell": 80,
+      "grid": [
+        1,
+        1
+      ],
+      "ref": "pig_base",
+      "prompt": "the same piglet toy with flowers and petals stuck all over its snout, standing in a small dug-up flower bed"
+    },
+    {
+      "id": "pig_discoPig",
+      "cell": 80,
+      "grid": [
+        1,
+        1
+      ],
+      "ref": "pig_base",
+      "prompt": "the same piglet toy wearing funky star sunglasses in a dance pose under a tiny disco ball"
+    },
+    {
+      "id": "vfx_waterArc",
+      "cell": 64,
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "water splash arc effect sprite, two frames side by side in a 2-column grid: a small crisp arc of water droplets, then a larger dissolving arc with sparkle"
+    },
+    {
+      "id": "vfx_iceDiamond",
+      "cell": 64,
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "slippery ice patch effect sprite, two frames side by side in a 2-column grid: a glossy diamond-shaped ice tile, then the same tile cracking with frost sparkles"
+    },
+    {
+      "id": "vfx_scanRing",
+      "cell": 96,
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "sci-fi sequencing scan effect sprite, two frames side by side in a 2-column grid: a thin glowing cyan arc sweep, then a wider arc with tick marks and floating data dots"
+    },
+    {
+      "id": "vfx_volcanoBurst",
+      "cell": 96,
+      "grid": [
+        3,
+        1
+      ],
+      "prompt": "data eruption starburst effect sprite, THREE frames side by side in a 3-column grid: a small red spark, a mid-size starburst with scatter-plot dots, a full red-and-orange starburst explosion"
+    },
+    {
+      "id": "vfx_lectureBubble",
+      "cell": 64,
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "comic lecture speech bubble effect with a bold exclamation mark inside, two frames side by side in a 2-column grid: small pop-in bubble, then full bubble with emphasis lines"
+    },
+    {
+      "id": "vfx_pooBlob",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a cartoon stinky poop blob projectile with wavy green stink lines, single frame"
+    },
+    {
+      "id": "vfx_furCloud",
+      "cell": 64,
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "floating cat fur cloud effect sprite, two frames side by side in a 2-column grid: a loose tuft cloud, then spread dissolving fur wisps"
+    },
+    {
+      "id": "vfx_hoofDust",
+      "cell": 64,
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "hoof dust kick-up effect sprite, two frames side by side in a 2-column grid: a small dust puff with a hoofprint, then a larger dissipating dust cloud"
+    },
+    {
+      "id": "vfx_bug",
+      "cell": 64,
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "cute tiny round software bug beetle sprite, two frames side by side in a 2-column grid: wings closed crawling, then wings open fluttering"
+    },
+    {
+      "id": "vfx_mailBurst",
+      "cell": 64,
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "flying email envelope projectile effect sprite, two frames side by side in a 2-column grid: a spinning white envelope, then the envelope glowing red-hot with an urgent trail"
+    },
+    {
+      "id": "vfx_stickyNote",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a yellow sticky note projectile fluttering mid-air with one corner peeling, scribble lines on it, single frame"
+    },
+    {
+      "id": "vfx_redX",
+      "cell": 64,
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "bold red X rejection mark projectile effect sprite, two frames side by side in a 2-column grid: a sharp red marker-stroke X, then the X with an impact spark"
+    },
+    {
+      "id": "end_turkeys",
+      "cell": 512,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "model": "pro",
+      "outW": 512,
+      "outH": 288,
+      "prompt": "victory scene: a young east-asian woman with a black ponytail wearing a white lab coat over a pastel hoodie and a gentle young east-asian man with glasses and dark messy hair in a comfy hoodie standing back to back in the middle of a circle of defeated, grudgingly respectful wild turkeys, both glancing over their shoulders at each other and laughing, boston park at dusk, cozy absurdist slice-of-life illustration, warm palette, no text, 16:9 widescreen composition"
+    },
+    {
+      "id": "end_teashop",
+      "cell": 512,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "model": "pro",
+      "outW": 512,
+      "outH": 288,
+      "prompt": "cozy scene: a young east-asian woman with a black ponytail wearing a white lab coat over a pastel hoodie, a gentle young east-asian man with glasses and dark messy hair in a comfy hoodie, a fluffy cream-and-brown ragdoll cat with big round blue eyes and an elegant grumpy seal-point ragdoll cat with half-lidded blue eyes all squeezed together at a bubble tea shop window counter, each holding their own cup of bubble tea, warm shop light glowing on their faces, night street outside, cozy absurdist slice-of-life illustration, warm palette, no text, 16:9 widescreen composition"
+    },
+    {
+      "id": "end_swanboat",
+      "cell": 512,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "model": "pro",
+      "outW": 512,
+      "outH": 288,
+      "prompt": "sunset scene: a young east-asian woman with a black ponytail wearing a white lab coat over a pastel hoodie hugging an elegant grumpy seal-point ragdoll cat with half-lidded blue eyes and a gentle young east-asian man with glasses and dark messy hair in a comfy hoodie hugging a fluffy cream-and-brown ragdoll cat with big round blue eyes, the pair sitting side by side in a white swan pedal boat on a calm pond, watching an orange sunset through weeping willows, cozy absurdist slice-of-life illustration, warm palette, no text, 16:9 widescreen composition"
+    },
+    {
+      "id": "end_family",
+      "cell": 512,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "model": "pro",
+      "outW": 512,
+      "outH": 288,
+      "prompt": "late night scene: a family of four — a young east-asian woman with a black ponytail wearing a white lab coat over a pastel hoodie, a gentle young east-asian man with glasses and dark messy hair in a comfy hoodie, a fluffy cream-and-brown ragdoll cat with big round blue eyes and an elegant grumpy seal-point ragdoll cat with half-lidded blue eyes — all sprawled fast asleep in a pile on a big sofa, the television still glowing in the dim living room, snack bowls and blankets everywhere, cozy absurdist slice-of-life illustration, warm palette, no text, 16:9 widescreen composition"
+    },
+    {
+      "id": "ui_cardframe",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "outW": 256,
+      "outH": 360,
+      "prompt": "empty vertical game card frame template, portrait orientation 2:3 aspect ratio, dark navy textured background with an ornate thin gold border and delicate corner flourishes, a large empty central art window and a lower empty text box area, subtle inner glow, no text, no characters"
+    },
+    {
+      "id": "ui_panel",
+      "cell": 512,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "outW": 512,
+      "outH": 256,
+      "prompt": "empty game UI panel background, wide 2:1 rounded rectangle, dark warm charcoal surface with a thin gold trim border and soft inner vignette glow, clean flat center left empty for content, no text, no characters"
+    },
+    {
+      "id": "ui_button",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "outW": 256,
+      "outH": 64,
+      "prompt": "game UI button background, very wide 4:1 rounded rectangle bar, warm dark gradient with a thin gold outline and a subtle top bevel highlight, blank center, no text"
     }
   ]
 }
