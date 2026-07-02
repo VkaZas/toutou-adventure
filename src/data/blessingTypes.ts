@@ -59,6 +59,21 @@ export interface StatMods {
   pickupPct?: number;
   maxHpPct?: number;
   joltPreserve?: boolean;
+  // ── 本作扩展（全部可选，向后兼容）──
+  /** 冲刺充能上限 +N（韧带拉伸） */
+  dashCharges?: number;
+  /** 冲刺结束后的短暂移速加成 */
+  dashSpeedPct?: number;
+  /** 常驻护盾点数（买小裙子/新沙发共用通道） */
+  shield?: number;
+  /** 宠物（小小猫）强化百分比（猫猫协力） */
+  petPowerPct?: number;
+  /** 处决线绝对值加成（野猪之血） */
+  executeLineAdd?: number;
+  /** 奶茶 buff 时长百分比加成（冰镇奶茶） */
+  teaBuffDurPct?: number;
+  /** 金币获取百分比加成 */
+  goldPct?: number;
 }
 
 /** 条件伤害乘区（modifier 类，进 DamagePipeline） */
@@ -74,6 +89,8 @@ export interface BlessingDef {
   upgradeOf?: string;
   /** 需解锁矩阵解锁后才进池（初始池=每来源 4 技） */
   unlockable?: boolean;
+  /** 隐藏技能：解锁前不出现在任何列表/图鉴（防剧透 §8.8，如野猪仙女的真形） */
+  hidden?: boolean;
   kind: BlessingKind;
   nameZh: string;
   desc: string;
