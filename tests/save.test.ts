@@ -31,7 +31,7 @@ describe('SaveStore', () => {
     const store = new SaveStore(mem);
     const s = store.load();
     expect(s.gold).toBe(0);
-    expect(s.version).toBe(1);
+    expect(s.version).toBe(2);
     expect(store.degraded).toBe(false);
   });
 
@@ -47,16 +47,16 @@ describe('SaveStore', () => {
   });
 
   it('migrates unversioned/partial data', () => {
-    mem.setItem('grimharvest_save', JSON.stringify({ gold: 50 }));
+    mem.setItem('toutou_save', JSON.stringify({ gold: 50 }));
     const s = new SaveStore(mem).load();
     expect(s.gold).toBe(50);
-    expect(s.version).toBe(1);
+    expect(s.version).toBe(2);
     expect(s.settings.volume).toBeDefined();
     expect(s.stats.runs).toBe(0);
   });
 
   it('corrupt json falls back to defaults without crashing', () => {
-    mem.setItem('grimharvest_save', '{oops');
+    mem.setItem('toutou_save', '{oops');
     const s = new SaveStore(mem).load();
     expect(s.gold).toBe(0);
   });
