@@ -69,6 +69,8 @@ export class DamageNumbers {
       onComplete: () => {
         slot.busy = false;
         slot.text.setVisible(false);
+        // 合并表按敌人 id 建条目且 id 不复用——不清理会整局线性增长（审查记录 #2）
+        if (this.merges.get(targetId)?.slot === slot) this.merges.delete(targetId);
       },
     });
   }

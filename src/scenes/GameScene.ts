@@ -2524,7 +2524,12 @@ export class GameScene extends Phaser.Scene {
   /** 婉拒拿到的属性卡：pool.decline() 已入账，这里应用面板 */
   applyDeclineCard(offer: Offer) {
     const def = offer.blessing;
-    if (def.kind !== 'modifier' || def.id.startsWith('consolation')) return;
+    if (def.id.startsWith('consolation')) {
+      // 属性卡全满级时的安慰兜底也要真发货（审查记录 #6）
+      this.applyOffer(offer);
+      return;
+    }
+    if (def.kind !== 'modifier') return;
     const level = this.pool.owned.get(def.id) ?? 1;
     const instance: BlessingInstance = { def, level, rarity: offer.rarity };
     const existing = this.modifierInstances.findIndex((m) => m.def.id === def.id);

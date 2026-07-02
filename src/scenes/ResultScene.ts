@@ -162,7 +162,7 @@ export class ResultScene extends Phaser.Scene {
     // ── 底部按钮 ──
     makeButton(this, 250, 688, '[R] 再来一局', () => this.again(), { width: 220, color: '#a5d6a7' });
     makeButton(this, 500, 688, '[Enter] 回家', () => this.home(), { width: 220 });
-    this.add.text(640, 20, `seed: ${data.seed}`, { fontFamily: 'monospace', fontSize: '12px', color: '#4a4456' }).setOrigin(0.5, 0);
+    this.add.text(640, 20, `今日路线编号 ${data.seed}`, { fontFamily: 'monospace', fontSize: '12px', color: '#4a4456' }).setOrigin(0.5, 0);
 
     const kb = this.input.keyboard!;
     kb.on('keydown-ENTER', () => this.home());
