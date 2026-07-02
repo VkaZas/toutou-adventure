@@ -9,9 +9,15 @@ export type TriggerType =
   | 'ON_EXECUTE'
   | 'ON_STATUS_APPLIED'
   | 'ON_TIMER'
-  | 'ON_ENEMY_HP_CHANGED';
+  | 'ON_ENEMY_HP_CHANGED'
+  | 'ON_PERFECT_DODGE'
+  | 'ON_COMBO_TIER'
+  | 'ON_POSTURE_BREAK';
 
-export type GodId = 'mors' | 'vulkan' | 'kaelano' | 'vesta';
+// 五大构筑来源（spec §5.1）：运动/科研=头头本人，其余为守护者
+export type SourceId = 'sport' | 'science' | 'vkazas' | 'danta' | 'boar';
+/** @deprecated 前作命名，仅为引擎测试兼容保留别名 */
+export type GodId = SourceId;
 export type BlessingKind = 'weapon' | 'modifier' | 'triggered';
 
 export interface Condition {
@@ -63,7 +69,11 @@ export interface CondMult {
 
 export interface BlessingDef {
   id: string;
-  god: GodId | 'duo' | 'generic';
+  god: SourceId | 'duo' | 'generic';
+  /** 升阶卡：指向被进化的技能 id（3 级后二选一，spec §5.5） */
+  upgradeOf?: string;
+  /** 需解锁矩阵解锁后才进池（初始池=每来源 4 技） */
+  unlockable?: boolean;
   kind: BlessingKind;
   nameZh: string;
   desc: string;
@@ -94,7 +104,7 @@ export interface BlessingDef {
   weaponParams?: Record<string, number>;
 
   // duo
-  duoPair?: [GodId, GodId];
+  duoPair?: [SourceId, SourceId];
 }
 
 export interface BlessingInstance {

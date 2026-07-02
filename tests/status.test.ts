@@ -106,3 +106,52 @@ describe('StatusManager', () => {
     expect(sm.statusCount(host)).toBe(0);
   });
 });
+
+describe('new statuses (toutou §5.2)', () => {
+  it('marked is not consumed by crits and lasts 8s', async () => {
+    const { StatusManager } = await import('../src/systems/StatusManager');
+    const { DamagePipeline } = await import('../src/systems/DamagePipeline');
+    const { Rng } = await import('../src/core/rng');
+    const sm = new StatusManager();
+    const dp = new DamagePipeline();
+    const rng = new Rng('marked');
+    const h = { id: 1, flags: {}, maxHp: 100, hp: 100, isElite: false, isBoss: false };
+    sm.apply(h, 'marked', 1, 0);
+    dp.resolve(h, { base: 10, atkPct: 0, critChance: 1, critMult: 2, damageType: 'melee', source: 'player', procDepth: 0 }, sm, rng);
+    expect(sm.has(h, 'marked')).toBe(true);
+    sm.tick([h], 7.9, 0.016);
+    expect(sm.has(h, 'marked')).toBe(true);
+    sm.tick([h], 8.1, 0.016);
+    expect(sm.has(h, 'marked')).toBe(false);
+  });
+
+  it('lectured guarantees crit without consuming stacks', async () => {
+    const { StatusManager } = await import('../src/systems/StatusManager');
+    const { DamagePipeline } = await import('../src/systems/DamagePipeline');
+    const { Rng } = await import('../src/core/rng');
+    const sm = new StatusManager();
+    const dp = new DamagePipeline();
+    const rng = new Rng('lect');
+    const h = { id: 2, flags: {}, maxHp: 100, hp: 100, isElite: false, isBoss: false };
+    sm.apply(h, 'lectured', 1, 0);
+    const r1 = dp.resolve(h, { base: 10, atkPct: 0, critChance: 0, critMult: 2, damageType: 'melee', source: 'player', procDepth: 0 }, sm, rng);
+    const r2 = dp.resolve(h, { base: 10, atkPct: 0, critChance: 0, critMult: 2, damageType: 'melee', source: 'player', procDepth: 0 }, sm, rng);
+    expect(r1.isCrit).toBe(true);
+    expect(r2.isCrit).toBe(true);
+    expect(sm.stacks(h, 'lectured')).toBe(1);
+  });
+
+  it('broken multiplies damage 1.5x and guarantees crit', async () => {
+    const { StatusManager } = await import('../src/systems/StatusManager');
+    const { DamagePipeline } = await import('../src/systems/DamagePipeline');
+    const { Rng } = await import('../src/core/rng');
+    const sm = new StatusManager();
+    const dp = new DamagePipeline();
+    const rng = new Rng('broken');
+    const h = { id: 3, flags: {}, maxHp: 100, hp: 100, isElite: false, isBoss: false };
+    sm.apply(h, 'broken', 1, 0);
+    const r = dp.resolve(h, { base: 10, atkPct: 0, critChance: 0, critMult: 2, damageType: 'melee', source: 'player', procDepth: 0 }, sm, rng);
+    expect(r.isCrit).toBe(true);
+    expect(r.amount).toBeCloseTo(10 * 1.5 * 2);
+  });
+});

@@ -1,6 +1,7 @@
 import type { StatusHost } from './StatusManager';
 import { StatusManager } from './StatusManager';
 import type { Rng } from '../core/rng';
+import { BROKEN_MULT } from '../data/statusDefs';
 
 export type DamageType = 'melee' | 'fire' | 'lightning' | 'bolt' | 'frost' | 'soul' | 'dot';
 
@@ -56,12 +57,16 @@ export class DamagePipeline {
       if (m.when(target, ctx, sm)) amount *= m.dynMult ? m.dynMult(target, ctx, sm) : m.mult;
     }
 
-    // 暴击判定：感电必暴 > 常规判定；超暴击溢出统一转化（含感电分支）
+    // 破绽：受伤 ×1.5（spec §5.2，内建乘区）
+    if (sm.has(target, 'broken')) amount *= BROKEN_MULT;
+
+    // 暴击判定：被说教/破绽必暴（不消耗）> 感电必暴（消耗层）> 常规判定；超暴击溢出统一转化
     let critMult = ctx.critMult;
     if (ctx.critChance > 1) critMult += (ctx.critChance - 1) / 2; // 超暴击 2:1 转暴伤
     let isCrit = false;
-    const jolted = sm.has(target, 'jolt');
-    if (jolted) {
+    if (sm.has(target, 'lectured') || sm.has(target, 'broken')) {
+      isCrit = true;
+    } else if (sm.has(target, 'jolt')) {
       isCrit = true;
       if (!this.joltPreserve) sm.consumeStack(target, 'jolt');
     } else if (ctx.critChance >= 1) {
