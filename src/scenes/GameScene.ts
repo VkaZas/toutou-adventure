@@ -2088,6 +2088,11 @@ export class GameScene extends Phaser.Scene {
     this.hp = Math.min(this.stats.maxHp, this.hp + amount);
   }
 
+  /** 外部无敌授予（出店 1.5s / 天鹅船 5s / 复活） */
+  grantInvuln(sec: number) {
+    this.iframeUntil = Math.max(this.iframeUntil, this.gameTime + sec);
+  }
+
   addShield(amount: number) {
     this.shield = Math.max(this.shield, amount);
   }

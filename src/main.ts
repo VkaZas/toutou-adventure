@@ -5,6 +5,7 @@ import { HomeScene } from './scenes/HomeScene';
 import { GameScene } from './scenes/GameScene';
 import { LevelUpOverlay } from './scenes/LevelUpOverlay';
 import { TeaShopOverlay } from './scenes/TeaShopOverlay';
+import { LetterOverlay } from './scenes/LetterOverlay';
 import { ContractOverlay } from './scenes/ContractOverlay';
 import { QteOverlay } from './scenes/QteOverlay';
 import { PauseMenu } from './scenes/PauseMenu';
@@ -28,6 +29,7 @@ const game = new Phaser.Game({
     GameScene,
     LevelUpOverlay,
     TeaShopOverlay,
+    LetterOverlay,
     ContractOverlay,
     QteOverlay,
     PauseMenu,
