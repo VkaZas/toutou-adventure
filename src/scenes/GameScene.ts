@@ -153,6 +153,8 @@ export class GameScene extends Phaser.Scene {
   contractMods = { spawnRateMult: 1, goldMult: 1, damageTakenMult: 1, teaPriceMult: 1, allStatsPct: 0, noReroll: false };
   /** 已生效遗物（拾取即生效，spec §5.8） */
   relicsOwned: RelicDef[] = [];
+  /** 已签契约 id（每张只弹一次） */
+  signedContracts: string[] = [];
   private charmId: string | null = null;
 
   get charmEquipped(): string | null {
@@ -378,6 +380,7 @@ export class GameScene extends Phaser.Scene {
     this.nibenStacks = 0;
     this.contractMods = { spawnRateMult: 1, goldMult: 1, damageTakenMult: 1, teaPriceMult: 1, allStatsPct: 0, noReroll: false };
     this.relicsOwned = [];
+    this.signedContracts = [];
     this.weatherExtras = {};
     this.iframeUntil = 0; // 关键：不重置会把上一局的死亡时刻带进来（前作坑：跨局无敌）
     this.hitstopFrames = 0;
@@ -1697,6 +1700,7 @@ export class GameScene extends Phaser.Scene {
         if (d < 22) {
           this.coins.splice(i, 1);
           c.sprite.destroy();
+          this.bossDirector.noteFakeGold();
           if (this.relicsOwned.some((r) => r.effect.key === 'fakeGoldToReal')) {
             this.collectGold(6, 2);
             this.toast('大饼变成了真金币！');
@@ -1921,6 +1925,12 @@ export class GameScene extends Phaser.Scene {
     if (wasBoss) this.bossDirector.onBossKilled(enemy, ex, ey);
   }
 
+  /** 真实伤害（绕过面板乘区与暴击；小 Dave 破盾返还的封顶语义用） */
+  dealTrueDamage(enemy: Enemy, amount: number) {
+    if (!enemy.active || this.ended) return;
+    this.applyHp(enemy, amount, 'soul', false, 1);
+  }
+
   /** 静默回收（海鸥逃逸/清场）：无掉落无事件 */
   releaseEnemy(enemy: Enemy) {
     if (!enemy.active) return;
@@ -2091,6 +2101,22 @@ export class GameScene extends Phaser.Scene {
   /** 外部无敌授予（出店 1.5s / 天鹅船 5s / 复活） */
   grantInvuln(sec: number) {
     this.iframeUntil = Math.max(this.iframeUntil, this.gameTime + sec);
+  }
+
+  /** 位移波强推（终 Boss push_wave / 大火鸡开屏共用击退通道） */
+  pushPlayer(vx: number, vy: number) {
+    this.playerKbX = vx;
+    this.playerKbY = vy;
+  }
+
+  /** 无视 iframe 的持续掉血（会议邀请地面件）——不触发受击演出 */
+  bleedPlayer(amount: number) {
+    if (this.ended || this.gameTime < this.iframeUntil || this.dash.isInvuln(this.gameTime)) return;
+    this.hp -= amount;
+    this.cameras.main.flash(60, 80, 10, 10);
+    if (this.hp <= 0) {
+      this.hp = 1; // 会议不至于要命：磨到 1 血为止
+    }
   }
 
   addShield(amount: number) {
@@ -2726,6 +2752,7 @@ export class GameScene extends Phaser.Scene {
   applyContract(contractId: string) {
     const def = CONTRACT_BY_ID.get(contractId);
     if (!def) return;
+    this.signedContracts.push(contractId);
     const mods = { ...def.cost.mods, ...def.reward.mods };
     if (mods.spawnRateMult) {
       this.contractMods.spawnRateMult *= mods.spawnRateMult;
