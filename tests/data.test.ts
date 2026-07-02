@@ -344,16 +344,18 @@ describe('dialogue & letters（spec §8.4/§8.5）', () => {
     expect(QTE_LINES.miss.length).toBeGreaterThan(0);
   });
 
-  it('信件：3 封占位信 + 2 个日期信槽（MM-DD 占位）+ 终信', () => {
+  it('信件：3 封常规信 + 2 个日期信槽（休眠或有效 MM-DD）+ 终信；正文不得泄漏占位标注', () => {
     const plain = LETTERS.filter((l) => !l.dateLock && !l.finalGate);
     expect(plain.length).toBeGreaterThanOrEqual(3);
     const dated = LETTERS.filter((l) => l.dateLock);
     expect(dated).toHaveLength(2);
-    for (const l of dated) expect(l.dateLock, l.id).toMatch(/^\d{2}-\d{2}$/);
+    for (const l of dated) expect(l.dateLock, l.id).toMatch(/^\d{2}-\d{2}$/); // '00-00'=休眠哨兵
     expect(LETTERS.filter((l) => l.finalGate)).toHaveLength(1);
     for (const l of LETTERS) {
-      expect(l.placeholder, l.id).toBe(true);
-      expect(l.body, `${l.id} 需标注待 vkazas 亲笔`).toContain('待 vkazas 亲笔');
+      // 玩家可见正文绝不允许出现占位/开发标注（发布阻断项）
+      expect(l.body, l.id).not.toContain('占位');
+      expect(l.body, l.id).not.toContain('待 vkazas');
+      expect(l.body.length, l.id).toBeGreaterThan(20);
     }
   });
 });
