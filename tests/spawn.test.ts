@@ -50,11 +50,11 @@ describe('SpawnDirector', () => {
     expect(b / a).toBeLessThan(0.75); // 0.5*1.3=0.65
   });
 
-  it('词缀精英升格概率 1% → 4% 随时间线性', () => {
+  it('词缀精英升格概率随时间线性（Task 18 调参后 1% → 2%）', () => {
     const d = new SpawnDirector(new Rng('t5'));
     expect(d.eliteChance(0)).toBeCloseTo(ELITE_CHANCE_START, 5);
     expect(d.eliteChance(RUN_DURATION)).toBeCloseTo(ELITE_CHANCE_END, 5);
-    expect(d.eliteChance(RUN_DURATION / 2)).toBeCloseTo(0.025, 5);
+    expect(d.eliteChance(RUN_DURATION / 2)).toBeCloseTo((ELITE_CHANCE_START + ELITE_CHANCE_END) / 2, 5);
   });
 
   it('后期精英占比显著高于前期（统计验证，定格时刻刷大样本）', () => {
@@ -68,14 +68,14 @@ describe('SpawnDirector', () => {
     const earlyElite = sample(30, 't6');
     const lateElite = sample(680, 't6'); // 11:30 清场（rate=0）之前的最后阶段
     expect(earlyElite).toBeLessThan(0.022); // 期望 ~1.1%
-    expect(lateElite).toBeGreaterThan(0.026); // 期望 ~3.9%
+    expect(lateElite).toBeGreaterThan(0.014); // 期望 ~1.9%（Task 18 调参后精英率封顶 2%）
     expect(lateElite).toBeGreaterThan(earlyElite * 1.5);
   });
 
   it('海鸥不升格精英', () => {
     const d = new SpawnDirector(new Rng('t7'));
     const reqs = collect(d, 620, 40, 0.01).filter((r) => r.type === 'seagull');
-    expect(reqs.length).toBeGreaterThan(10);
+    expect(reqs.length).toBeGreaterThan(5); // Task 18 调参后后期 rate 4.0 → 3.0
     expect(reqs.every((r) => r.affixId === null)).toBe(true);
   });
 

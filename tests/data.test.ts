@@ -157,8 +157,9 @@ describe('enemies & bosses（spec §7）', () => {
     const byId = Object.fromEntries(BOSSES.map((b) => [b.id, b]));
     expect(byId.joanna.hp).toBe(3500);
     expect(byId.dave.hp).toBe(6000);
-    expect(byId.giuseppe.hp).toBe(7000);
-    expect(byId.bigBoss.hp).toBe(14000);
+    // Task 18 实测调参：后期玩家 DPS 超线性上扬，古赛皮/老板 HP 上调保住 §9 的 40-90s 战斗时长
+    expect(byId.giuseppe.hp).toBe(9500);
+    expect(byId.bigBoss.hp).toBe(22000);
     expect(BOSSES.map((b) => b.bellTime)).toEqual([180, 360, 540, 720]);
     for (const b of BOSSES) {
       expect(RELICS.some((r) => r.id === b.relicId && r.fromBoss === b.id), b.id).toBe(true);

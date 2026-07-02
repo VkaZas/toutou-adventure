@@ -22,8 +22,8 @@ export const SHOP_ITEMS: ShopItem[] = [
     costs: [25, 55, 110, 190, 300], values: [0.05, 0.1, 0.15, 0.2, 0.25], icon: 'shop_protein',
   },
   {
-    id: 'armor', nameZh: '运动护膝', desc: '受击伤害 -1/级（进货价包邮）', maxLevel: 5,
-    costs: [30, 60, 120, 200, 320], values: [1, 2, 3, 4, 5], icon: 'shop_kneePad',
+    id: 'armor', nameZh: '运动护膝', desc: '受击伤害 -2 起步/级（进货价包邮）', maxLevel: 5,
+    costs: [30, 60, 120, 200, 320], values: [2, 3, 4, 6, 8], icon: 'shop_kneePad',
   },
   {
     id: 'goldGain', nameZh: '记账 App 会员', desc: '金币获取 +10%/级（年费真的值）', maxLevel: 5,

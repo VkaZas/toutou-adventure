@@ -72,7 +72,9 @@ export const BOSSES: BossDef[] = [
   },
   {
     id: 'giuseppe', nameZh: '古赛皮', title: '毒舌 Review 大厨', bellTime: 540,
-    hp: 7000, atk: 26, speed: 58, radius: 25, postureMax: 180,
+    // Task 18 实测：9:00 玩家 DPS 曲线超线性上扬（升阶+奶茶+遗物成型），7000 被秒杀（10.9s）；
+    // 11000 又让中等 roll 拖到提前下班（148s 逃逸）——取 9500 让标准构筑落在 §9 的 40-90s 带内
+    hp: 9500, atk: 26, speed: 58, radius: 25, postureMax: 180,
     flags: BOSS_FLAGS, sprite: 'boss_giuseppe', portrait: 'portrait_giuseppe', relicId: 'giuseppeFork',
     moves: [
       // 2 招复用模板（§7.2）
@@ -88,7 +90,8 @@ export const BOSSES: BossDef[] = [
   },
   {
     id: 'bigBoss', nameZh: '印度老板', title: 'Pushy 终面官', bellTime: 720,
-    hp: 14000, atk: 32, speed: 62, radius: 30, postureMax: 240,
+    // Task 18 实测：同上，14000 在 12:00 构筑面前 14.2s 蒸发，上调至 22000
+    hp: 22000, atk: 32, speed: 62, radius: 30, postureMax: 240,
     flags: BOSS_FLAGS, sprite: 'boss_bigBoss', portrait: 'portrait_bigBoss', relicId: 'bossOoo',
     moves: [
       // 完整设计（§7.2）：11:30 喘息清场后锚定演出区开战

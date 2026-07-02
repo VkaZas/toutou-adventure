@@ -54,7 +54,7 @@ export const TEA_SHOPS: TeaShopDef[] = [
     id: 'gongcha', nameZh: '贡茶坊', color: 0x8d6e63, facade: 'shop_gongcha',
     menu: [
       {
-        id: 'gc_pearl', nameZh: '招牌珍珠奶茶', price: 65, desc: '攻击力 +15%，经典就是经典',
+        id: 'gc_pearl', nameZh: '招牌珍珠奶茶', price: 70, desc: '攻击力 +15%，经典就是经典',
         buff: { key: 'atkPct', value: 0.15, duration: 40, visual: 'boba_particles' },
       },
       {
@@ -71,7 +71,7 @@ export const TEA_SHOPS: TeaShopDef[] = [
     id: 'yifang', nameZh: '一芳芳', color: 0x66bb6a, facade: 'shop_yifang',
     menu: [
       {
-        id: 'yf_fruit', nameZh: '水果茶', price: 60, desc: '拾取范围 +40%，果香引来金币',
+        id: 'yf_fruit', nameZh: '水果茶', price: 65, desc: '拾取范围 +40%，果香引来金币',
         buff: { key: 'pickupPct', value: 0.4, duration: 40, visual: 'fruit_sparkle' },
       },
       {

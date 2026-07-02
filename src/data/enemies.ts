@@ -1,6 +1,8 @@
 import type { EnemyFlags } from '../systems/StatusManager';
 
 // 日常之怪（spec §7.1）：5 敌种 + 6 词缀精英。Boss 定义另见 bosses.ts。
+// Task 18 调参注：xp 取 <2 小数 = 该敌掉 1 金币（killEnemy 的 2 金门槛在 xp>=2），
+// 经验与金币经济由此解耦：xp 总量对齐升级曲线，金币对齐 §9 的 40-60/分钟。
 // 基础数值锚点沿用前作调优版；HP/ATK 随时间成长在 SpawnDirector 中按曲线缩放（§9）。
 
 export interface EnemyDef {
@@ -27,25 +29,25 @@ export interface EnemyDef {
 export const ENEMIES: Record<string, EnemyDef> = {
   turkeySmall: {
     // 波士顿名物：横行霸道的野火鸡（快群）
-    id: 'turkeySmall', nameZh: '小火鸡', hp: 10, atk: 6, speed: 100, xp: 1, radius: 10,
-    flags: {}, sprite: 'turkeySmall', goldChance: 0.05,
+    id: 'turkeySmall', nameZh: '小火鸡', hp: 10, atk: 6, speed: 100, xp: 1.4, radius: 10,
+    flags: {}, sprite: 'turkeySmall', goldChance: 0.01,
   },
   turkeyBig: {
     // 肉盾，靠近时开屏把玩家扇开
-    id: 'turkeyBig', nameZh: '大火鸡', hp: 55, atk: 14, speed: 40, xp: 3, radius: 18,
-    flags: {}, sprite: 'turkeyBig', behavior: 'fan_knockback', goldChance: 0.1,
+    id: 'turkeyBig', nameZh: '大火鸡', hp: 55, atk: 12, speed: 40, xp: 1.9, radius: 18,
+    flags: {}, sprite: 'turkeyBig', behavior: 'fan_knockback', goldChance: 0.03,
   },
   poopMan: {
     // 走过必留痕：尾迹持续施加臭臭
-    id: 'poopMan', nameZh: '大便人', hp: 30, atk: 10, speed: 50, xp: 2, radius: 14,
-    flags: {}, sprite: 'poopMan', behavior: 'stink_trail', goldChance: 0.08,
+    id: 'poopMan', nameZh: '大便人', hp: 30, atk: 10, speed: 50, xp: 1.8, radius: 14,
+    flags: {}, sprite: 'poopMan', behavior: 'stink_trail', goldChance: 0.03,
   },
   movingBox: {
     // 远程胶带枪；碎裂后蹦出两只小火鸡（波士顿 9 月搬家季恐怖故事）
-    id: 'movingBox', nameZh: '搬家箱', hp: 45, atk: 12, speed: 30, xp: 3, radius: 16,
+    id: 'movingBox', nameZh: '搬家箱', hp: 45, atk: 12, speed: 30, xp: 1.9, radius: 16,
     flags: {}, sprite: 'movingBox', behavior: 'ranged_tape',
     ranged: { interval: 3.0, projectileSpeed: 140, range: 300 },
-    onDeathSpawn: { id: 'turkeySmall', count: 2 }, goldChance: 0.1,
+    onDeathSpawn: { id: 'turkeySmall', count: 2 }, goldChance: 0.03,
   },
   seagull: {
     // 俯冲叼走地上金币飞走；击杀吐赃款 +20%。Back Bay 权重高（§7.1）
@@ -84,7 +86,7 @@ export const ELITE_SIZE_MULT = 1.4;
 export const ELITE_PIG_DROP_MULT = 2;
 /** 升格概率 1% → 4% 随时间线性（SpawnDirector 消费） */
 export const ELITE_CHANCE_START = 0.01;
-export const ELITE_CHANCE_END = 0.04;
+export const ELITE_CHANCE_END = 0.02; // Task 18：精英保底 15 金对总收入影响大，4% → 2%
 
 /** 敌人 HP 成长曲线：前 4:30 平缓，之后陡峭（§9 沿用前作调优版） */
 export function hpScale(tSec: number): number {
@@ -94,7 +96,7 @@ export function hpScale(tSec: number): number {
   return s;
 }
 
-/** 敌人攻击成长：+8%/90s（§9） */
+/** 敌人攻击成长：+7%/90s（§9 原 +8%，Task 18 实测中期接触伤害压垮休闲曲线，微调） */
 export function atkScale(tSec: number): number {
-  return Math.pow(1.08, tSec / 90);
+  return Math.pow(1.07, tSec / 90);
 }

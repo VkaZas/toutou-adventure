@@ -12,19 +12,19 @@ export const BLESSINGS: BlessingDef[] = [
   {
     id: 'freestyle', god: 'sport', kind: 'weapon', nameZh: '自由泳强化',
     desc: '冲刺时甩出一路水花，划过的敌人湿滑打滑', icon: 'ic_freestyle',
-    maxLevel: 3, levelValues: [8, 13, 20], rarityScale: R,
+    maxLevel: 3, levelValues: [9, 15, 23], rarityScale: R,
     weaponKey: 'dash_swim', weaponParams: { dropInterval: 0.08, life: 2.0, radius: 26 },
   },
   {
     id: 'ballet', god: 'sport', kind: 'weapon', nameZh: '芭蕾旋转',
     desc: '周期性优雅转圈，把周围敌人转得晕头转向并击退', icon: 'ic_ballet',
-    maxLevel: 3, levelValues: [14, 22, 34], rarityScale: R,
+    maxLevel: 3, levelValues: [16, 25, 38], rarityScale: R,
     weaponKey: 'sweep_ballet', weaponParams: { interval: 2.4, radius: 120, knockback: 140 },
   },
   {
     id: 'iceStep', god: 'sport', kind: 'weapon', nameZh: '花滑冰步',
     desc: '移动留下冰面，踩上去的敌人开始表演劈叉', icon: 'ic_iceStep',
-    maxLevel: 3, levelValues: [5, 8, 12], rarityScale: R,
+    maxLevel: 3, levelValues: [6, 10, 15], rarityScale: R,
     weaponKey: 'ice_trail', weaponParams: { dropInterval: 0.3, life: 2.5, radius: 24 },
   },
   {

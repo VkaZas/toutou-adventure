@@ -46,7 +46,7 @@ export type ExtraMods = Partial<{
 
 const BASE_HP = 100;
 const BASE_SPEED = 230;
-const BASE_PICKUP = 70;
+const BASE_PICKUP = 130; // Task 18 实测调参：70 → 130（放风筝时金币遗留过多，升级节奏跟不上 §9 曲线）
 const BASE_EXECUTE_LINE = 0.1;
 
 /** 面板计算：网购永久层 + modifier 祝福层 + 临时层（奶茶/契约/你笨/天气） */
