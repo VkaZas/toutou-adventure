@@ -1,0 +1,496 @@
+{
+  "style": "quirky deadpan dumb-cute pixel art game sprite, detailed pixel clusters, muted urban Boston palette with warm accents, solid magenta background (#FF00FF), no outlines bleeding into background, centered subject",
+  "styleKeepBg": "richly detailed painted illustration, quirky deadpan humor, warm muted palette, absurdist slice-of-life",
+  "entries": [
+    {
+      "id": "toutou_base",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "cute young woman game character 'Toutou', black ponytail, open white lab coat over a pastel hoodie with a tiny pig hairpin, holding a lab pipette like a wand, side view facing right, standing pose, slightly grumpy-cute deadpan expression"
+    },
+    {
+      "id": "toutou_walk",
+      "cell": 96,
+      "grid": [
+        4,
+        1
+      ],
+      "ref": "toutou_base",
+      "prompt": "the same character walking animation, side view facing right, FOUR frames side by side in a 4-column grid: contact, down, passing, up walk cycle poses, ponytail bouncing"
+    },
+    {
+      "id": "toutou_idle",
+      "cell": 96,
+      "grid": [
+        2,
+        1
+      ],
+      "ref": "toutou_base",
+      "prompt": "the same character idle animation, side view facing right, two frames side by side in a 2-column grid: breathing in, breathing out, holding pipette casually"
+    },
+    {
+      "id": "toutou_dash",
+      "cell": 96,
+      "grid": [
+        2,
+        1
+      ],
+      "ref": "toutou_base",
+      "prompt": "the same character doing a graceful ballet-skating dash lunge, side view facing right, two frames side by side in a 2-column grid: push-off pose with motion lines, full glide pose with coat flying"
+    },
+    {
+      "id": "toutou_cast",
+      "cell": 96,
+      "grid": [
+        2,
+        1
+      ],
+      "ref": "toutou_base",
+      "prompt": "the same character casting with pipette raised, side view facing right, two frames side by side in a 2-column grid: wind-up aiming pipette, firing pose with glowing droplet"
+    },
+    {
+      "id": "toutou_hurt",
+      "cell": 96,
+      "grid": [
+        1,
+        1
+      ],
+      "ref": "toutou_base",
+      "prompt": "the same character flinching hurt pose, side view facing right, single frame, comically puffed cheeks annoyed expression"
+    },
+    {
+      "id": "toutou_faces",
+      "cell": 128,
+      "grid": [
+        4,
+        1
+      ],
+      "ref": "toutou_base",
+      "prompt": "the same character's face close-up expression chips, FOUR separate portrait busts side by side in a single-row 4-column grid, each cell contains exactly ONE head-and-shoulders bust: neutral deadpan, smug proud grin, deflated sulky pout, happily sipping bubble tea through a straw"
+    },
+    {
+      "id": "xxm_base",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "fluffy cream-and-brown ragdoll cat 'Little Cat', big round blue eyes, eager happy face, small and round, side view facing right, standing"
+    },
+    {
+      "id": "xxm_run",
+      "cell": 64,
+      "grid": [
+        2,
+        1
+      ],
+      "ref": "xxm_base",
+      "prompt": "the same ragdoll cat running happily, side view facing right, two frames side by side in a 2-column grid: stretched gallop, tucked gallop"
+    },
+    {
+      "id": "xxm_pounce",
+      "cell": 64,
+      "grid": [
+        2,
+        1
+      ],
+      "ref": "xxm_base",
+      "prompt": "the same ragdoll cat pouncing attack, side view facing right, two frames side by side in a 2-column grid: crouched wiggle wind-up, mid-air pounce with paws out"
+    },
+    {
+      "id": "xxm_fluff",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "ref": "xxm_base",
+      "prompt": "the same ragdoll cat startled with all fur puffed up like a ball, wide shocked eyes, single frame"
+    },
+    {
+      "id": "danta_base",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "elegant grumpy seal-point ragdoll cat 'Danta', half-lidded unimpressed blue eyes, luxurious fur, sitting upright with tail curled, side view facing right, aristocratic disdain"
+    },
+    {
+      "id": "danta_dash",
+      "cell": 64,
+      "grid": [
+        2,
+        1
+      ],
+      "ref": "danta_base",
+      "prompt": "the same ragdoll cat in chaotic midnight zoomies sprint, side view facing right, two frames side by side in a 2-column grid: flat-out ears-back sprint, wild leap with fur flying"
+    },
+    {
+      "id": "turkey_small",
+      "cell": 64,
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "small scrappy wild turkey chick, beady judgmental eyes, side view facing right, two frames side by side in a 2-column grid: strutting step, pecking lunge"
+    },
+    {
+      "id": "turkey_big",
+      "cell": 96,
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "big fat aggressive boston wild turkey, full tail fan display, side view facing right, two frames side by side in a 2-column grid: strutting, wings flared gobbling"
+    },
+    {
+      "id": "poopman",
+      "cell": 80,
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "goofy walking poop emoji creature with stick arms and droopy eyes, leaving tiny stink lines, side view facing right, two frames side by side in a 2-column grid, two walk poses"
+    },
+    {
+      "id": "movingbox",
+      "cell": 80,
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "possessed cardboard moving box with 'HD' style orange stripe, angry eyes peeking from the flap opening, stubby cardboard legs, side view facing right, two frames side by side in a 2-column grid: waddling closed, flap open throwing tape roll"
+    },
+    {
+      "id": "seagull",
+      "cell": 64,
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "greedy boston seagull mid-flight, shifty eyes, side view facing right, two frames side by side in a 2-column grid: wings up, wings down, clutching a gold coin in its beak"
+    },
+    {
+      "id": "boss_joanna",
+      "cell": 128,
+      "grid": [
+        4,
+        1
+      ],
+      "prompt": "cartoonish elderly office lady boss with big glasses, cardigan and pearl necklace, holding a mug of tea, FOUR frames side by side in a single-row 4-column grid: two slow walking poses, then two chatting poses with speech gesture, NOT resembling any real person, generic caricature"
+    },
+    {
+      "id": "boss_dave",
+      "cell": 128,
+      "grid": [
+        4,
+        1
+      ],
+      "prompt": "cartoonish middle-aged east-asian tech manager boss in a company vest over button shirt, sticky notes stuck all over him, FOUR frames side by side in a single-row 4-column grid: two walking poses holding a stack of requirement documents, then two poses throwing sticky notes forward, NOT resembling any real person, generic caricature"
+    },
+    {
+      "id": "boss_giuseppe",
+      "cell": 128,
+      "grid": [
+        4,
+        1
+      ],
+      "prompt": "cartoonish young italian postdoc man with slick dark hair, espresso cup in one hand, red marker pen in the other, smug sneer, FOUR frames side by side in a single-row 4-column grid: two strutting poses, then two poses hurling giant red X marks, NOT resembling any real person, generic caricature"
+    },
+    {
+      "id": "boss_finale",
+      "cell": 144,
+      "grid": [
+        4,
+        1
+      ],
+      "prompt": "cartoonish imposing south-asian executive boss in an expensive suit, glowing laptop under one arm, phone in other hand, deadline aura, FOUR frames side by side in a single-row 4-column grid: two power-walking poses, then two poses summoning a storm of email envelopes, NOT resembling any real person, generic caricature"
+    },
+    {
+      "id": "portrait_joanna",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "model": "pro",
+      "prompt": "bust portrait of a cartoonish kindly-but-longwinded elderly office lady with big glasses and pearl necklace holding a tea mug, office fluorescent lighting, deadpan comedy tone, NOT resembling any real person"
+    },
+    {
+      "id": "portrait_dave",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "model": "pro",
+      "prompt": "bust portrait of a cartoonish east-asian middle manager covered in sticky notes, holding a thick stack of 'new requirements' papers, apologetic smile that promises more work, office lighting, deadpan comedy, NOT resembling any real person"
+    },
+    {
+      "id": "portrait_giuseppe",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "model": "pro",
+      "prompt": "bust portrait of a cartoonish smug italian postdoc with espresso cup and red marker, mid-eye-roll, lab background, deadpan comedy, NOT resembling any real person"
+    },
+    {
+      "id": "portrait_finale",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "model": "pro",
+      "prompt": "bust portrait of a cartoonish intimidating executive in expensive suit radiating deadline energy, glowing laptop, storm of email envelopes behind him, dramatic office backlight, deadpan comedy, NOT resembling any real person"
+    },
+    {
+      "id": "portrait_vkazas",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "model": "pro",
+      "prompt": "bust portrait of a gentle young east-asian man with glasses and dark messy hair in a comfy hoodie, one hand typing on a floating keyboard, the other holding a tiny gift box with a dress inside, soft warm lighting, fond slight smile, painted game portrait"
+    },
+    {
+      "id": "portrait_danta",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "model": "pro",
+      "prompt": "regal portrait of a grumpy seal-point ragdoll cat on a velvet cushion like a renaissance noble, half-lidded unimpressed blue eyes, tiny golden crown slightly askew, oil painting parody style"
+    },
+    {
+      "id": "portrait_boarfairy",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "model": "pro",
+      "prompt": "portrait of a majestic wild boar wearing a delicate flower crown and tiny translucent fairy wings, serene dignified expression, forest glow backlight, absurdist fantasy parody, painted game portrait"
+    },
+    {
+      "id": "card_sport",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "model": "pro",
+      "prompt": "painted card art: an indoor swimming pool lane, ballet barre and ice skates arranged like sacred relics with dramatic god rays, absurdist sports-shrine still life"
+    },
+    {
+      "id": "card_science",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "model": "pro",
+      "prompt": "painted card art: a glowing laboratory bench with pipettes, single-cell scatter plots floating like magic runes above an open laptop with R code, absurdist science-magic still life"
+    },
+    {
+      "id": "shop_heytea",
+      "cell": 144,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "small bubble tea storefront facade, minimalist white and grey design with a round abstract sipping-face logo circle, glass door, menu board, isometric-front game building sprite"
+    },
+    {
+      "id": "shop_gongcha",
+      "cell": 144,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "small bubble tea storefront facade, red and white design with a stylized crown logo circle, glass counter window, game building sprite"
+    },
+    {
+      "id": "shop_yifang",
+      "cell": 144,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "small taiwanese fruit tea storefront facade, wood and cream retro design with fruit basket decorations and a square seal-stamp logo, game building sprite"
+    },
+    {
+      "id": "shop_cixi",
+      "cell": 144,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "small chinese royal-theme milk tea storefront facade, deep red and gold palace design with tiny imperial roof eaves and a phoenix logo circle, game building sprite"
+    },
+    {
+      "id": "shop_tiger",
+      "cell": 144,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "small brown sugar boba storefront facade, black and amber design with tiger stripe pattern dripping like syrup, game building sprite"
+    },
+    {
+      "id": "shop_kungfu",
+      "cell": 144,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "small bubble tea storefront facade, orange and black design with a panda doing a kung fu kick logo circle, game building sprite"
+    },
+    {
+      "id": "shop_dunkin",
+      "cell": 144,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "small coffee-and-donuts storefront facade, pink and orange fast food design with a donut sign, slightly worn and extremely ordinary, game building sprite"
+    },
+    {
+      "id": "lm_fenway",
+      "cell": 160,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a tall green baseball stadium wall section with scoreboard, the famous green monster wall as a compact game landmark sprite"
+    },
+    {
+      "id": "lm_swanboat",
+      "cell": 128,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a white swan-shaped pedal boat on a tiny pond with weeping willow, boston public garden style, compact game landmark sprite"
+    },
+    {
+      "id": "lm_mit",
+      "cell": 160,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a neoclassical university great dome building with columns, compact game landmark sprite"
+    },
+    {
+      "id": "lm_tstation",
+      "cell": 128,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a subway station entrance with a big circle 'T' sign and stairs going down, red line colors, compact game landmark sprite"
+    },
+    {
+      "id": "lm_quincy",
+      "cell": 160,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a long colonnaded granite market hall with food stalls spilling out, compact game landmark sprite"
+    },
+    {
+      "id": "lm_tjs",
+      "cell": 144,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a cheerful grocery store front with red signage, hand-drawn price signs and flower buckets outside, nautical trader theme, compact game landmark sprite"
+    },
+    {
+      "id": "lm_dfci",
+      "cell": 160,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a modern glass medical research tower with a small helipad logo and revolving door, compact game landmark sprite"
+    },
+    {
+      "id": "lm_mailbox",
+      "cell": 64,
+      "grid": [
+        1,
+        1
+      ],
+      "prompt": "a classic blue USPS mailbox with a warm glowing slot and tiny hearts floating out, compact game prop sprite"
+    },
+    {
+      "id": "ground_longwood",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "outW": 256,
+      "outH": 256,
+      "prompt": "seamless tileable top-down city sidewalk texture, clean concrete pavement with subtle medical-district blue-grey tint, faint crosswalk marks, muted game ground tile"
+    },
+    {
+      "id": "ground_chinatown",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "outW": 256,
+      "outH": 256,
+      "prompt": "seamless tileable top-down city street texture, warm red-brick pavement with scattered confetti and lantern light spots, muted game ground tile"
+    },
+    {
+      "id": "ground_backbay",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "outW": 256,
+      "outH": 256,
+      "prompt": "seamless tileable top-down park path texture, cobblestone with grass edges and fallen leaves, muted game ground tile"
+    },
+    {
+      "id": "ground_cambridge",
+      "cell": 256,
+      "grid": [
+        1,
+        1
+      ],
+      "keepBg": true,
+      "outW": 256,
+      "outH": 256,
+      "prompt": "seamless tileable top-down campus texture, red brick herringbone pavement with chalk formula scribbles, muted game ground tile"
+    }
+  ]
+}
